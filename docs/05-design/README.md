@@ -16,6 +16,6 @@
 8. V8 – Meddelanden för min resa
 
 ## Klickbar prototyp
-Länk: <Figma-länk>
+Länk: https://claude.ai/artifact/Lnpgy7VmTgXofZ7J1KSs8L (källkod: [prototyp.html](prototyp.html))
 
 Huvudflöde per roll: se tabellen längst ner i [wireframes.md](wireframes.md).
