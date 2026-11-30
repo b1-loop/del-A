@@ -14,4 +14,4 @@ Fiktivt case inspirerat av Stena Line. Företaget har inte beställt något, och
 
 ## Länkar
 - Klickbar prototyp: <Figma-länk>
-- GitHub Project: <länk>
+- GitHub Project: https://github.com/users/b1-loop/projects/15
