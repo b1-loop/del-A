@@ -39,6 +39,7 @@ erDiagram
     int id PK
     int routeId FK
     int shipId FK
+    string publicCode UK "kort kod för passagerarsidan"
     datetime departsAt
     datetime arrivesAt
   }
@@ -134,7 +135,7 @@ flowchart LR
 |---|---|---|---|
 | POST | `/api/auth/login` | Logga in, returnerar JWT | Alla anställda |
 | GET | `/api/departures/current` | Mina pågående avgångar | Personal, Skiftledare |
-| GET | `/api/departures/{id}/issues?status=` | Problem på en avgång | Personal, Skiftledare |
+| GET | `/api/departures/{id}/issues?status=` | Problem på en avgång | Personal, Skiftledare, Ruttansvarig (egen rutt) |
 | POST | `/api/departures/{id}/issues` | Logga nytt problem | Personal, Skiftledare |
 | GET | `/api/issues/{id}` | Ett problem med historik | Personal, Skiftledare, Ruttansvarig |
 | PATCH | `/api/issues/{id}/status` | Ändra status, med krav på kommentar vid "Åtgärdat" | Personal, Skiftledare |
@@ -145,7 +146,7 @@ flowchart LR
 | GET | `/api/routes/{id}/patterns?from=&to=` | Antal per kategori och de mest återkommande problemen | Ruttansvarig |
 | POST | `/api/departures/{id}/messages` | Skicka passagerarmeddelande | Skiftledare |
 | DELETE | `/api/messages/{id}` | Ta bort ett meddelande | Skiftledare |
-| GET | `/api/public/departures/{code}/messages` | Aktiva meddelanden, publik | Alla, utan inloggning |
+| GET | `/api/public/departures/{publicCode}/messages` | Aktiva meddelanden, publik | Alla, utan inloggning |
 | GET | `/api/categories` | Lista kategorier | Alla anställda |
 
 ## Behörighetsmatris
