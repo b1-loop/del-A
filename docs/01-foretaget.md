@@ -1,9 +1,11 @@
 # 01 – Företaget: Stena Line
 
-> Fiktivt case inspirerat av Stena Line, byggt på offentlig information. Företaget har inte beställt något.
+> Fiktivt case inspirerat av Stena Line, byggt på offentlig information. Företaget har inte beställt något, och personerna nedan är påhittade.
 
 ## Företaget med egna ord
-<!-- Skriv själv: vad gör Stena Line, vilka kunder, hur jobbar de digitalt? -->
+Stena Line är ett stort, familjeägt färjerederi som grundades 1962 och har huvudkontor i Göteborg. De kör ett tjugotal rutter i norra Europa med både passagerare och frakt. Kunderna bokar och hanterar sina resor digitalt, bland annat i appen Mina Resor.
+
+Ombord och i hamn jobbar många med olika roller: personal, skiftledare och ruttansvariga. För det här caset är det viktigaste att reda ut vem som ska göra vad i plattformen vi bygger.
 
 ### Källor
 - Stena Line: om företaget – <länk>
@@ -13,29 +15,35 @@
 ## Intressenter
 | Intressent | Intresse / vad de vill ha ut | Påverkan |
 |---|---|---|
-| | | |
+| Personal ombord och i hamn | Ett enkelt sätt att logga problem och veta vad som redan är känt | Hög, de använder systemet mest |
+| Skiftledare | Kunna lämna över öppna problem till nästa skift | Hög |
+| Ruttansvarig | Se vilka problem som återkommer över tid | Medel |
+| Driftchef ombordservice (Robin, kunden) | Färre återkommande problem och nöjdare passagerare | Hög, beställer och prioriterar |
+| Ledningen | Bättre service och en överblick över hur det går | Medel |
+| Passagerare | Få korrekt information, t.ex. om restaurangen stänger tidigare | Låg, de använder inte systemet direkt |
 
 ## Personas
-### Persona 1 – <namn>, <roll>
-- **Roll:**
-- **Mål:**
-- **Frustrationer:**
-- **Teknikvana / miljö:**
-- **Citat:**
+### Persona 1 – Ida, 23, servicevärd ombord (personal)
+- **Roll:** Personal ombord. Möter passagerarna direkt.
+- **Mål:** Kunna svara passagerarna och se till att fel blir åtgärdade.
+- **Frustrationer:** Får för många frågor och felanmälningar som hon inte kan svara på, eftersom hon inte vet vad som redan är känt eller på gång.
+- **Citat:** "Jag vet inte om någon redan har anmält det här."
 
-### Persona 2 – <namn>, <roll>
-- **Roll:**
-- **Mål:**
-- **Frustrationer:**
-- **Teknikvana / miljö:**
-- **Citat:**
+### Persona 2 – Anton, 31, skiftledare
+- **Roll:** Skiftledare. Ansvarar för sitt skift och för överlämningen till nästa.
+- **Mål:** Att inget faller mellan stolarna vid skiftbytet.
+- **Frustrationer:** Det är svårt att dokumentera allt. Idag sker det med papper och penna eller muntligt, och information försvinner.
+- **Citat:** "Det jag sa vid överlämningen är borta när nästa skift går på."
 
 ## Problemet i en mening
-<!-- En mening. -->
+Det finns inget system som samlar och sammanfattar serviceproblemen ombord, så informationen försvinner vid skiftbyten och samma problem kommer tillbaka resa efter resa.
 
 ## Scope
 ### Med
--
+- Logga service- och komfortproblem per avgång
+- Lämna över öppna problem mellan skift
+- Se problem som återkommer över tid
+- Korta meddelanden till passagerare, t.ex. att restaurangen stänger tidigare
+
 ### Inte med
-- Säkerhetsrapportering till sjöss (reglerat, utanför uppdraget)
--
+- Säkerhetsrapportering till sjöss (strikt reglerad och utanför uppdraget)
