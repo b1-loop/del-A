@@ -11,3 +11,4 @@
 | 2026-11-30 | Claude Code: publicerade prototypen med GitHub Pages | – |
 | 2026-11-30 | Claude Code: tog skärmdumpar av prototypens åtta vyer och rättade två layoutbuggar i prototypen | – |
 | 2026-11-30 | Claude Code: skrev utkast till use case-diagram och åtta use cases (UC-0 till UC-7) utifrån caset, mina personas och wireframes | Granska flödena och uppdatera dem efter kundens svar |
+| 2026-11-30 | Claude Code: skrev utkast till teknisk plan (ER-diagram, arkitektur, API-endpoints, behörighetsmatris och två mätvärden) | Granska valen och uppdatera behörighetsmatrisen efter kundens svar på fråga 1 och 8 |
