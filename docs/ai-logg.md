@@ -14,3 +14,4 @@
 | 2026-11-30 | Claude Code: skrev utkast till teknisk plan (ER-diagram, arkitektur, API-endpoints, behörighetsmatris och två mätvärden) | Granska valen och uppdatera behörighetsmatrisen efter kundens svar på fråga 1 och 8 |
 | 2026-11-30 | Claude Code: skrev en utförligare README och gick igenom repot (tog bort en felaktig fil, rättade två inkonsekvenser i den tekniska planen och flyttade issues till In progress) | – |
 | 2026-11-30 | Claude Code: skrev persona 3 (Sara, ruttansvarig) utifrån casebeskrivningen och lade till en lista med antaganden i 01-foretaget. Antagandet om egna telefoner var mitt. | Persona 3 är skriven av AI. Den behöver granskas och göras till min egen |
+| 2026-11-30 | Claude Code: skapade fyra vyer i GitHub Project via API, gjorde det publikt och tog skärmdumpar till docs/board/del-a | Gruppering, datumfält och automatiseringar måste göras i webben |

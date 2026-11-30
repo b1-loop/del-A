@@ -34,7 +34,7 @@
 | [05 – Design](docs/05-design/README.md) | Skisser, [wireframes för åtta vyer](docs/05-design/wireframes.md) och den klickbara prototypen |
 | [06 – Teknisk plan](docs/06-teknisk-plan.md) | ER-diagram, arkitektur, API-endpoints, behörighetsmatris och mätvärden |
 | [AI-logg](docs/ai-logg.md) | Vad AI användes till och vad jag själv ändrade och tog ställning till |
-| [GitHub Project, skärmdumpar](docs/board/) | Skärmdumpar av varje vy i GitHub Project, en per inlämning |
+| [GitHub Project, skärmdumpar](docs/board/del-a/) | Skärmdumpar av varje vy i GitHub Project, en per inlämning |
 
 ## Prototypen
 Prototypen visar huvudflödet för varje roll. Välj en roll till vänster på sidan.
@@ -86,7 +86,7 @@ docs/
 │   └── bilder/          skärmdumpar av prototypen
 ├── 06-teknisk-plan.md
 ├── ai-logg.md
-└── board/               skärmdumpar av GitHub Project
+└── board/del-a/         skärmdumpar av GitHub Project vid inlämning av Del A
 scripts/
 └── bygg-pages.py        bygger index.html från prototyp.html
 ```
