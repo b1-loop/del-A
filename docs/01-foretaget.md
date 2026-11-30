@@ -35,6 +35,16 @@ Ombord och i hamn jobbar många med olika roller: personal, skiftledare och rutt
 - **Frustrationer:** Det är svårt att dokumentera allt. Idag sker det med papper och penna eller muntligt, och information försvinner.
 - **Citat:** "Det jag sa vid överlämningen är borta när nästa skift går på."
 
+### Persona 3 – Sara, 44, ruttansvarig
+- **Roll:** Ruttansvarig för Göteborg–Kiel. Jobbar mest i land och följer upp hur det går över tid.
+- **Mål:** Se vilka problem som återkommer och få dem åtgärdade på riktigt, inte bara för stunden.
+- **Frustrationer:** Får bara höra om problemen i efterhand och i lösa ord. Hon kan inte se om samma fel har hänt tio gånger eller en gång.
+- **Citat:** "Jag vill veta vad som händer om och om igen, inte bara vad som hände igår."
+
+## Antaganden
+- All personal har en egen telefon som de kan använda i jobbet (kontrolleras med kundfråga 2).
+- Passagerare loggar inte in, utan läser bara meddelanden (kontrolleras med kundfråga 3).
+
 ## Problemet i en mening
 Det finns inget system som samlar och sammanfattar serviceproblemen ombord, så informationen försvinner vid skiftbyten och samma problem kommer tillbaka resa efter resa.
 

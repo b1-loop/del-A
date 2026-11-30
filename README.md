@@ -21,7 +21,7 @@
 |---|---|---|
 | Personal ombord och i hamn | Ida, 23, servicevärd | Loggar problem och uppdaterar status |
 | Skiftledare | Anton, 31 | Allt som personalen gör, plus överlämning och passagerarmeddelanden |
-| Ruttansvarig | – | Ser återkommande problem per rutt |
+| Ruttansvarig | Sara, 44 | Ser återkommande problem per rutt |
 | Passagerare | – | Läser meddelanden för sin avgång, utan inloggning |
 
 ## Del A – Förstå kunden
