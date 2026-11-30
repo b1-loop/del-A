@@ -8,9 +8,9 @@ Stena Line är ett stort, familjeägt färjerederi som grundades 1962 och har hu
 Ombord och i hamn jobbar många med olika roller: personal, skiftledare och ruttansvariga. För det här caset är det viktigaste att reda ut vem som ska göra vad i plattformen vi bygger.
 
 ### Källor
-- Stena Line: om företaget – <länk>
-- Shippax: Stena Line lanserar ny bokningsapp – <länk>
-- Jobbannons: Fullstack Developer – Check-in & Boarding – <länk>
+- [Stena Line: om företaget](https://stenaline.com/about-us/our-company/)
+- [Shippax: Stena Line lanserar ny bokningsapp](https://www.shippax.com/en/news/stena-line-launches-new-booking-app-to-improve-customer-experience.aspx)
+- [Jobbannons: Fullstack Developer – Check-in & Boarding](https://vakanser.se/jobb/fullstack+developer+-+check-in+o+boarding/)
 
 ## Intressenter
 | Intressent | Intresse / vad de vill ha ut | Påverkan |
