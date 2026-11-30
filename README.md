@@ -13,5 +13,5 @@ Fiktivt case inspirerat av Stena Line. Företaget har inte beställt något, och
 - [Skärmdumpar av GitHub Project](docs/board/)
 
 ## Länkar
-- Klickbar prototyp: https://claude.ai/artifact/Lnpgy7VmTgXofZ7J1KSs8L
+- Klickbar prototyp: https://b1-loop.github.io/del-A/docs/05-design/
 - GitHub Project: https://github.com/users/b1-loop/projects/15

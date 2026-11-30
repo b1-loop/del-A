@@ -16,6 +16,8 @@
 8. V8 – Meddelanden för min resa
 
 ## Klickbar prototyp
-Länk: https://claude.ai/artifact/Lnpgy7VmTgXofZ7J1KSs8L (källkod: [prototyp.html](prototyp.html))
+Länk: https://b1-loop.github.io/del-A/docs/05-design/
+
+Källkod: [prototyp.html](prototyp.html). [index.html](index.html) är samma prototyp som en fristående sida för GitHub Pages.
 
 Huvudflöde per roll: se tabellen längst ner i [wireframes.md](wireframes.md).
