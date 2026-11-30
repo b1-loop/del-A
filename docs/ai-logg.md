@@ -10,3 +10,4 @@
 | 2026-11-30 | Claude Code: byggde en klickbar HTML-prototyp av wireframes (prototyp.html) och publicerade den som länk | Klicka igenom flödena och kontrollera att de stämmer med min bild av lösningen |
 | 2026-11-30 | Claude Code: publicerade prototypen med GitHub Pages | – |
 | 2026-11-30 | Claude Code: tog skärmdumpar av prototypens åtta vyer och rättade två layoutbuggar i prototypen | – |
+| 2026-11-30 | Claude Code: skrev utkast till use case-diagram och åtta use cases (UC-0 till UC-7) utifrån caset, mina personas och wireframes | Granska flödena och uppdatera dem efter kundens svar |
