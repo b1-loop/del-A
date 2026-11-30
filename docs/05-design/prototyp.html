@@ -15,6 +15,7 @@
 :root[data-theme="dark"]{
   --bg:#0d171b; --surface:#16242a; --sunk:#0f1c21; --fg:#e4ecee; --muted:#93a6ad; --line:#2a3c43;
   --accent:#4fb3c8; --accent-fg:#06222a; --buoy:#f0b43c; --red:#ef6a5a; --amber:#e0a43a; --green:#5cc08a; --grey:#8d9da3; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
 .wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
@@ -37,6 +38,7 @@ h1{font-family:var(--display);font-size:2rem;line-height:1.1;margin:0 0 8px;text
 .icon{background:none;border:0;color:var(--fg);font-size:1.2rem;cursor:pointer;padding:4px 6px;border-radius:6px}
 .icon:focus-visible{outline:2px solid var(--accent)}
 .screen{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.screen>*{flex-shrink:0}
 .foot{border-top:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
 .foot button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
 label{font-size:.82rem;font-weight:500;color:var(--muted);display:grid;gap:4px}
@@ -71,6 +73,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .toast{position:absolute;left:16px;right:16px;bottom:52px;background:var(--fg);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:.88rem}
 .err{color:var(--red);font-size:.8rem}
 .empty{color:var(--muted);font-size:.88rem}
+body.shot{padding:0}body.shot .brief{display:none}body.shot .wrap{display:block}body.shot .phone{margin:0;border-radius:0;border:0;max-width:none;height:100vh}body.shot .screen{animation:none}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{transform:translateX(8px);opacity:.6}to{transform:none;opacity:1}}}
 </style>
 
@@ -206,5 +209,7 @@ const views={
 function start(role){state.role=role;state.handed=false;state.acked=false;go(role==="rutt"?"monster":role==="passagerare"?"passagerare":"avgang")}
 function render(){views[state.view]();foot();const old=$(".toast");if(old)old.remove();if(state.toast)$("#phone").append(el("div",{class:"toast",role:"status"},state.toast))}
 document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{state.role=null;go("login");$("#roll")&&($("#roll").value=b.dataset.role==="passagerare"?"personal":b.dataset.role);if(b.dataset.role==="passagerare")start("passagerare")}));
+const shot=/^#shot-(\w+)-(\w+)$/.exec(location.hash);
+if(shot&&views[shot[1]]){document.body.classList.add("shot");state.role=shot[2]==="none"?null:shot[2];state.view=shot[1];state.sel=1}
 render();
 </script>
