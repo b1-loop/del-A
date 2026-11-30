@@ -1,17 +1,21 @@
 # 05 – Design
 
 ## Skisser
-<!-- Foton på pappersskisser -->
+<!-- Lägg foton på pappersskisser här, t.ex. skiss-1.jpg -->
 
-## Wireframes (minst fem vyer)
-1.
-2.
-3.
-4.
-5.
+## Wireframes
+Åtta vyer: se [wireframes.md](wireframes.md).
+
+1. V1 – Inloggning
+2. V2 – Min avgång
+3. V3 – Logga problem
+4. V4 – Problemdetalj
+5. V5 – Överlämning
+6. V6 – Återkommande problem
+7. V7 – Skicka meddelande till passagerare
+8. V8 – Meddelanden för min resa
 
 ## Klickbar prototyp
 Länk: <Figma-länk>
 
-Huvudflöde per roll:
--
+Huvudflöde per roll: se tabellen längst ner i [wireframes.md](wireframes.md).

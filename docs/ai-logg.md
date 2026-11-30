@@ -6,3 +6,4 @@
 | 2026-11-30 | Claude Code: hjälpte till att formulera kundfrågorna utifrån mina idéer (roller, telefoner, passagerare, lagring, status, åtgärdsförslag, meddelanden, säkerhetsgräns, uppkoppling) | Idéerna och valet av vilka 10 frågor som skulle med var mina |
 | 2026-11-30 | Claude Code: satte upp GitHub Project (fält, etiketter, milestones, epics och docs-issues) | Kolla och justera Priority, Size och Role |
 | 2026-11-30 | Claude Code: skrev ihop 01-foretaget utifrån mina svar (personas Ida och Anton, intressenter, problemet, scope) | Personas, problemet och intressenterna var mina idéer. Fakta om företaget kommer från casebeskrivningen |
+| 2026-11-30 | Claude Code: gjorde lo-fi wireframes (åtta vyer i text) och flöden per roll i 05-design | Granska vyerna och justera dem efter kundens svar |
