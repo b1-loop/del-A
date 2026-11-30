@@ -43,7 +43,7 @@ Ombord och i hamn jobbar många med olika roller: personal, skiftledare och rutt
 
 ## Antaganden
 - All personal har en egen telefon som de kan använda i jobbet (kontrolleras med kundfråga 2).
-- Passagerare loggar inte in, utan läser bara meddelanden (kontrolleras med kundfråga 3).
+- Passagerare loggar inte in, utan läser bara meddelanden (kontrolleras med kundfråga 8).
 
 ## Problemet i en mening
 Det finns inget system som samlar och sammanfattar serviceproblemen ombord, så informationen försvinner vid skiftbyten och samma problem kommer tillbaka resa efter resa.

@@ -8,7 +8,7 @@ Use cases för Serviceloggen. Det som bygger på antaganden är markerat med **(
 | Personal | Personal ombord och i hamn, t.ex. Ida, servicevärd. Loggar och uppdaterar problem. |
 | Skiftledare | Ansvarar för ett skift, t.ex. Anton. Kan göra allt som personalen kan, och dessutom lämna över och skicka meddelanden. |
 | Ruttansvarig | Följer upp problem över tid för en eller flera rutter. |
-| Passagerare | Läser meddelanden för sin avgång. Loggar inte in **(KF-3)**. |
+| Passagerare | Läser meddelanden för sin avgång. Loggar inte in **(KF-8)**. |
 
 ## Use case-diagram
 ```mermaid
@@ -81,7 +81,7 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
   6. Problemet syns i listan över öppna problem för avgången.
 - **Alternativa flöden:**
   - 3a. Samma plats och kategori har redan ett öppet problem: systemet föreslår att användaren lägger till en kommentar på det i stället för att skapa en dubblett.
-  - 5a. Samma problem har loggats tidigare på andra avgångar: problemet markeras som återkommande **(KF-6)**.
+  - 5a. Samma problem har loggats tidigare på andra avgångar: problemet markeras som återkommande **(KF-6)**. Ett problem på en plats utanför avgången, t.ex. i terminalen, loggas på terminalen **(KF-3)**.
   - 3b. Användaren bifogar en bild.
 - **Felflöden:**
   - 4a. Plats eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
@@ -157,12 +157,12 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 ---
 
 ## UC-6: Skicka meddelande till passagerare
-- **Aktör:** Skiftledare **(KF-8)**
+- **Aktör:** Skiftledare **(KF-1)**
 - **Förvillkor:** Skiftledaren är inloggad och det finns en pågående eller kommande avgång.
 - **Huvudflöde:**
   1. Skiftledaren väljer "Meddelande".
   2. Systemet fyller i avgången automatiskt.
-  3. Skiftledaren skriver ett kort meddelande och väljer hur länge det ska visas **(KF-7)**.
+  3. Skiftledaren skriver ett kort meddelande och väljer hur länge det ska visas.
   4. Skiftledaren förhandsgranskar och skickar.
   5. Systemet publicerar meddelandet för passagerarna på avgången.
 - **Alternativa flöden:**
@@ -176,7 +176,7 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 
 ## UC-7: Läsa meddelanden
 - **Aktör:** Passagerare
-- **Förvillkor:** Passageraren reser med en avgång som har meddelanden **(KF-3, KF-8)**.
+- **Förvillkor:** Passageraren reser med en avgång som har meddelanden **(KF-8)**.
 - **Huvudflöde:**
   1. Passageraren öppnar meddelandesidan för sin resa.
   2. Systemet visar aktiva meddelanden för avgången, nyast först.

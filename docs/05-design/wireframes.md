@@ -169,7 +169,7 @@ Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 │      [   Skicka   ]       │
 └───────────────────────────┘
 ```
-Vem som får skicka och var meddelandet visas avgörs av kundfråga 7 och 8.
+Vem som får skicka och var meddelandet visas avgörs av kundfråga 1 och 8.
 
 ---
 
@@ -188,7 +188,7 @@ Vem som får skicka och var meddelandet visas avgörs av kundfråga 7 och 8.
 │ stängd.                   │
 └───────────────────────────┘
 ```
-Passagerarna läser bara och loggar inte in, så länge kundfråga 3 inte säger något annat.
+Passagerarna läser bara och loggar inte in, så länge kundfråga 8 inte säger något annat.
 
 ---
 

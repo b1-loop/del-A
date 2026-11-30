@@ -91,7 +91,7 @@ erDiagram
     int id PK
     int departureId FK
     int createdById FK
-    string text "max 160 tecken (KF-7)"
+    string text "max 160 tecken"
     datetime visibleUntil
     datetime createdAt
     bool removed
@@ -100,7 +100,7 @@ erDiagram
 
 **Designval**
 - **Historik med `ISSUE_EVENT`:** varje ändring sparas som en händelse. Då går det att se vem som gjorde vad och när, och inget skrivs över.
-- **Återkommande problem med `recurrenceKey`:** kategori och plats ihop, t.ex. `hytt:7214`. Det är enkelt att räkna på över tid. Förslag på åtgärder **(KF-6)** kan sedan byggas på tidigare `ISSUE_EVENT` med samma nyckel.
+- **Återkommande problem med `recurrenceKey`:** kategori och plats ihop, t.ex. `hytt:7214`. Det är enkelt att räkna på över tid. Vad som räknas som samma problem bestäms av kundfråga 6. Förslag på åtgärder kan sedan byggas på tidigare `ISSUE_EVENT` med samma nyckel.
 - **Samtidiga ändringar med `version`:** om två personer ändrar samma problem samtidigt nekas den andra ändringen, och användaren får se den senaste versionen (UC-2, felflöde 4a).
 
 ## Arkitekturskiss
@@ -128,7 +128,7 @@ flowchart LR
 | Backend | ASP.NET Core Web API (.NET) | Samma stack som företaget använder. Det finns ett inbyggt stöd för roller och JWT. |
 | Databas | SQL Server med Entity Framework Core | Relationsdata, som avgång, problem och historik, passar bra i en relationsdatabas. |
 | Inloggning | Anställningsnummer och lösenord, sedan JWT med roll | Enkelt i Del B. I verkligheten skulle företagets befintliga inloggning användas. |
-| Passagerarvy | Publik sida per avgång, endast läsning | Ingen inloggning behövs om passagerare bara läser **(KF-3)**. |
+| Passagerarvy | Publik sida per avgång, endast läsning | Ingen inloggning behövs om passagerare bara läser **(KF-8)**. |
 
 ## API-endpoints
 | Metod | Endpoint | Beskrivning | Roller |
@@ -150,7 +150,7 @@ flowchart LR
 | GET | `/api/categories` | Lista kategorier | Alla anställda |
 
 ## Behörighetsmatris
-**Ja** betyder tillåtet, **Egen** betyder bara för egen avgång, eget skift eller egen rutt, och **–** betyder nekat. Matrisen bygger på antaganden tills kunden har svarat på fråga 1.
+**Ja** betyder tillåtet, **Egen** betyder bara för egen avgång, eget skift eller egen rutt, och **–** betyder nekat. Matrisen bygger på antaganden tills kunden har svarat på kundfråga 1. Om problem i terminalen loggas utan avgång (kundfråga 3) behöver ISSUE kunna kopplas till en terminal i stället.
 
 | Åtgärd / data | Personal | Skiftledare | Ruttansvarig | Passagerare |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ flowchart LR
 | Lämna över skift | – | Eget skift | – | – |
 | Kvittera överlämning | – | Ja, till sig själv | – | – |
 | Se återkommande problem | – | Egen rutt | Egen rutt | – |
-| Skicka / ta bort passagerarmeddelande | – **(KF-8)** | Egen avgång | – | – |
+| Skicka / ta bort passagerarmeddelande | – **(KF-1)** | Egen avgång | – | – |
 | Läsa passagerarmeddelanden | Ja | Ja | Ja | Egen avgång |
 | Radera problem | – | – | – | – |
 

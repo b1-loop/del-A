@@ -15,3 +15,4 @@
 | 2026-11-30 | Claude Code: skrev en utförligare README och gick igenom repot (tog bort en felaktig fil, rättade två inkonsekvenser i den tekniska planen och flyttade issues till In progress) | – |
 | 2026-11-30 | Claude Code: skrev persona 3 (Sara, ruttansvarig) utifrån casebeskrivningen och lade till en lista med antaganden i 01-foretaget. Antagandet om egna telefoner var mitt. | Persona 3 är skriven av AI. Den behöver granskas och göras till min egen |
 | 2026-11-30 | Claude Code: skapade fyra vyer i GitHub Project via API, gjorde det publikt och tog skärmdumpar till docs/board/del-a | Gruppering, datumfält och automatiseringar måste göras i webben |
+| 2026-11-30 | Claude Code: granskade kundfrågorna kritiskt (överlapp, ledande frågor, saknade ämnen) och föreslog ändringar | Jag valde att ta med alla ändringar: fråga 1, 3, 5, 6, 7 och 8 skrevs om, och hänvisningarna i övriga dokument uppdaterades |
