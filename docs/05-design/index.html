@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<!-- Genereras från prototyp.html. Ändra där och kör om skriptet. -->
+<title>Serviceloggen prototyp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: brief + role shortcuts on the left, one phone frame on the right; stacks on phones */
+:root{
+  --bg:#eef2f3; --surface:#ffffff; --sunk:#e3e9eb; --fg:#13232b; --muted:#5a6d75; --line:#cdd7db;
+  --accent:#0d5c6e; --accent-fg:#ffffff; --buoy:#e8a317;
+  --red:#c0392b; --amber:#b7791f; --green:#2f855a; --grey:#7b8a90;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d171b; --surface:#16242a; --sunk:#0f1c21; --fg:#e4ecee; --muted:#93a6ad; --line:#2a3c43;
+  --accent:#4fb3c8; --accent-fg:#06222a; --buoy:#f0b43c; --red:#ef6a5a; --amber:#e0a43a; --green:#5cc08a; --grey:#8d9da3; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d171b; --surface:#16242a; --sunk:#0f1c21; --fg:#e4ecee; --muted:#93a6ad; --line:#2a3c43;
+  --accent:#4fb3c8; --accent-fg:#06222a; --buoy:#f0b43c; --red:#ef6a5a; --amber:#e0a43a; --green:#5cc08a; --grey:#8d9da3; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+@media (max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+h1{font-family:var(--display);font-size:2rem;line-height:1.1;margin:0 0 8px;text-wrap:balance}
+.brief p{max-width:60ch;color:var(--muted);margin:0 0 16px}
+.tag{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.roles{display:grid;gap:8px;margin-top:20px}
+.role{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--fg);font:inherit}
+.role:hover,.role:focus-visible{border-color:var(--accent);outline:none}
+.role b{font-family:var(--display);font-weight:600}
+.role span{grid-column:2;color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+.role i{grid-row:span 2;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--accent)}
+.note{margin-top:20px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+/* phone */
+.phone{width:100%;max-width:380px;justify-self:center;background:var(--surface);border:10px solid var(--fg);border-radius:36px;overflow:hidden;height:720px;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.bar h2{font-family:var(--display);font-size:1.05rem;margin:0;line-height:1.25;flex:1;min-width:0}
+.bar small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--muted);font-weight:500}
+.icon{background:none;border:0;color:var(--fg);font-size:1.2rem;cursor:pointer;padding:4px 6px;border-radius:6px}
+.icon:focus-visible{outline:2px solid var(--accent)}
+.screen{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.foot{border-top:1px solid var(--line);padding:8px 16px;display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.foot button{background:none;border:0;color:var(--accent);font:inherit;cursor:pointer;padding:0}
+label{font-size:.82rem;font-weight:500;color:var(--muted);display:grid;gap:4px}
+input,select,textarea{font:inherit;color:var(--fg);background:var(--sunk);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;box-sizing:border-box}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:11px 14px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--buoy);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1}
+.sec{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.card{display:grid;grid-template-columns:6px minmax(0,1fr);gap:0 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:var(--fg);width:100%}
+.card:hover,.card:focus-visible{border-color:var(--accent);outline:none}
+.card .stripe{grid-row:span 3;border-radius:0 4px 4px 0}
+.card b{font-weight:600}
+.card small{color:var(--muted);font-size:.8rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+.s-open{color:var(--red)}.s-unclear{color:var(--grey)}.s-done{color:var(--green)}.s-work{color:var(--amber)}
+.bg-open{background:var(--red)}.bg-unclear{background:var(--grey)}.bg-done{background:var(--green)}.bg-work{background:var(--amber)}
+.rec{color:var(--buoy);font-size:.78rem;font-weight:600}
+.warn{background:var(--sunk);border-left:3px solid var(--buoy);padding:8px 10px;font-size:.82rem;border-radius:0 8px 8px 0}
+.hist{font-size:.84rem;display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.hist div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}
+.hist span{font-family:var(--mono);color:var(--muted)}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:78px minmax(0,1fr) 24px;gap:8px;align-items:center;font-size:.85rem;font-variant-numeric:tabular-nums}
+.bars i{display:block;height:12px;border-radius:3px;background:var(--accent)}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.check input{width:auto}
+.msg{background:var(--sunk);border-radius:10px;padding:10px 12px}
+.msg small{font-family:var(--mono);color:var(--muted)}
+.toast{position:absolute;left:16px;right:16px;bottom:52px;background:var(--fg);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:.88rem}
+.err{color:var(--red);font-size:.8rem}
+.empty{color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:no-preference){.screen{animation:in .18s ease-out}@keyframes in{from{transform:translateX(8px);opacity:.6}to{transform:none;opacity:1}}}
+</style>
+
+<div class="wrap">
+  <section class="brief">
+    <div class="tag">Del A · 05 Design · klickbar prototyp</div>
+    <h1>Serviceloggen</h1>
+    <p>Prototyp för att logga service- och komfortproblem per avgång, lämna över dem mellan skift och se vad som återkommer. Fiktivt case. All data är påhittad.</p>
+    <p>Välj en roll för att börja dess huvudflöde, eller logga in i telefonen.</p>
+    <div class="roles" id="roles">
+      <button class="role" data-role="personal"><i></i><b>Personal (Ida)</b><span>V1 → V2 → V3 → V2 → V4</span></button>
+      <button class="role" data-role="skiftledare"><i></i><b>Skiftledare (Anton)</b><span>V1 → V2 → V4 → V5 → V7</span></button>
+      <button class="role" data-role="rutt"><i></i><b>Ruttansvarig</b><span>V1 → V6 → V4</span></button>
+      <button class="role" data-role="passagerare"><i></i><b>Passagerare</b><span>V8</span></button>
+    </div>
+    <p class="note">Lo-fi prototyp. Statusar, roller och var meddelanden visas bygger på antaganden som justeras efter kundens svar.</p>
+  </section>
+
+  <div class="phone" id="phone" aria-live="polite">
+    <div class="bar" id="bar"></div>
+    <div class="screen" id="screen"></div>
+    <div class="foot" id="foot"></div>
+  </div>
+</div>
+
+<script>
+const ROLE_NAMES={personal:"Ida · Personal",skiftledare:"Anton · Skiftledare",rutt:"Sara · Ruttansvarig",passagerare:"Passagerare"};
+const ST={open:["Ej åtgärdat","open"],work:["Pågår","work"],unclear:["Oklart","unclear"],done:["Åtgärdat","done"]};
+const state={
+  role:null, view:"login", sel:null, from:"avgang", handed:false, acked:false, toast:null,
+  problems:[
+    {id:1,cat:"Hytt",place:"Hytt 7214",text:"Låset går inte att låsa. Passageraren flyttad till 7230.",status:"open",rec:3,time:"19:10",by:"Ida",hist:[["19:10","Ida: loggade"],["19:40","Ida: tekniker kallad"]]},
+    {id:2,cat:"Butik",place:"Butik däck 7",text:"Butiken har stängt men skylten säger öppet.",status:"work",rec:0,time:"20:02",by:"Ida",hist:[["20:02","Ida: loggade"]]},
+    {id:3,cat:"Wifi",place:"Café däck 8",text:"Passagerare säger att wifi inte fungerar. Kan inte återskapa.",status:"unclear",rec:0,time:"20:30",by:"Omar",hist:[["20:30","Omar: loggade"]]},
+    {id:4,cat:"Skyltning",place:"Terminal B",text:"Skylt pekar mot fel gate.",status:"done",rec:4,time:"17:50",by:"Ida",hist:[["17:50","Ida: loggade"],["18:15","Anton: åtgärdat – skylten vriden rätt"]]}
+  ],
+  messages:[{time:"19:30",text:"Butiken på däck 7 är stängd ikväll."}]
+};
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="on")for(const[ev,fn]of Object.entries(v))e.addEventListener(ev,fn);else if(k==="class")e.className=v;else e.setAttribute(k,v)}for(const k of kids.flat())if(k!=null)e.append(k.nodeType?k:document.createTextNode(k));return e};
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+function go(view,extra={}){Object.assign(state,{view},extra);render()}
+function toast(t){state.toast=t;render();clearTimeout(toast.h);toast.h=setTimeout(()=>{state.toast=null;render()},2200)}
+function bar(title,sub,back){const b=$("#bar");b.replaceChildren(
+  back?el("button",{class:"icon","aria-label":"Tillbaka",on:{click:back}},"←"):el("span",{class:"icon","aria-hidden":"true"},"☰"),
+  el("h2",{},title,sub?el("small",{},sub):null))}
+function foot(){const f=$("#foot");
+  if(!state.role){f.replaceChildren(el("span",{},"Fiktiv data"),el("span",{},"V1"));return}
+  f.replaceChildren(el("span",{},ROLE_NAMES[state.role]),el("button",{on:{click:()=>go("login",{role:null})}},"Byt roll"))}
+function card(p){return el("button",{class:"card",on:{click:()=>go("detalj",{sel:p.id,from:state.view})}},
+  el("span",{class:"stripe bg-"+ST[p.status][1]}),
+  el("b",{},p.place+" – "+p.cat.toLowerCase()),
+  el("small",{},el("span",{class:"pill s-"+ST[p.status][1]},ST[p.status][0]),p.time+" · "+p.by),
+  p.rec?el("span",{class:"rec"},"↻ Återkommande, "+p.rec+" gånger senaste 30 dagarna"):null)}
+
+const views={
+  login(){bar("Serviceloggen","Logga in");const s=$("#screen");
+    const sel=el("select",{id:"roll"},el("option",{value:"personal"},"Personal (Ida)"),el("option",{value:"skiftledare"},"Skiftledare (Anton)"),el("option",{value:"rutt"},"Ruttansvarig (Sara)"));
+    s.replaceChildren(
+      el("label",{},"Anställningsnummer",el("input",{id:"anr",value:"SL-10423",autocomplete:"off"})),
+      el("label",{},"Lösenord",el("input",{id:"pw",type:"password",value:"prototyp"})),
+      el("label",{},"Roll (bara i prototypen)",sel),
+      el("button",{class:"btn",on:{click:()=>start(sel.value)}},"Logga in"),
+      el("div",{class:"sec"},"Inte personal?"),
+      el("button",{class:"btn ghost",on:{click:()=>start("passagerare")}},"Visa meddelanden för min resa"))},
+  avgang(){bar("Göteborg → Kiel","30 nov 18:45 · skift 2",null);const s=$("#screen");
+    const open=state.problems.filter(p=>p.status!=="done"),done=state.problems.filter(p=>p.status==="done");
+    const kids=[el("div",{class:"sec"},"Öppna problem ("+open.length+")"),...open.map(card)];
+    if(!open.length)kids.push(el("p",{class:"empty"},"Inga öppna problem på den här avgången."));
+    kids.push(el("div",{class:"sec"},"Åtgärdade ("+done.length+")"),...done.map(card));
+    kids.push(el("button",{class:"btn",on:{click:()=>go("logga")}},"+ Logga problem"));
+    if(state.role==="skiftledare")kids.push(el("div",{class:"row"},
+      el("button",{class:"btn ghost",on:{click:()=>go("overlamning")}},"Överlämning"),
+      el("button",{class:"btn ghost",on:{click:()=>go("meddelande")}},"Meddelande")));
+    s.replaceChildren(...kids)},
+  logga(){bar("Logga problem","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
+    const cat=el("select",{id:"cat"},...["Hytt","Butik","Restaurang","Skyltning","Wifi","Städning","Övrigt"].map(c=>el("option",{},c)));
+    const place=el("input",{id:"place",placeholder:"t.ex. Hytt 7214"});
+    const txt=el("textarea",{id:"txt",placeholder:"Vad är fel? Vad har du gjort hittills?"});
+    const err=el("p",{class:"err",hidden:""},"Fyll i plats och beskrivning.");
+    s.replaceChildren(el("label",{},"Kategori",cat),el("label",{},"Plats",place),el("label",{},"Beskrivning",txt),
+      el("button",{class:"btn ghost",on:{click:()=>toast("Bilduppladdning visas i nästa version")}},"Lägg till bild"),
+      el("div",{class:"warn"},"Är det en säkerhetsfråga? Följ den vanliga säkerhetsrutinen. Den här loggen gäller bara service och komfort."),
+      err,
+      el("button",{class:"btn",on:{click:()=>{
+        if(!place.value.trim()||!txt.value.trim()){err.hidden=false;return}
+        const rec=state.problems.filter(p=>p.place.toLowerCase()===place.value.trim().toLowerCase()).length;
+        const t=now();
+        state.problems.unshift({id:Date.now(),cat:cat.value,place:place.value.trim(),text:txt.value.trim(),status:"open",rec:rec?rec+1:0,time:t,by:state.role==="skiftledare"?"Anton":"Ida",hist:[[t,(state.role==="skiftledare"?"Anton":"Ida")+": loggade"]]});
+        state.view="avgang";toast(rec?"Sparat. Problemet har loggats förut här.":"Problemet är loggat")}}},"Spara"))},
+  detalj(){const p=state.problems.find(x=>x.id===state.sel);
+    bar(p.place,p.cat,()=>go(state.from==="monster"?"monster":"avgang"));const s=$("#screen");
+    const note=el("textarea",{id:"note",placeholder:"Vad gjordes?"});const err=el("p",{class:"err",hidden:""},"Skriv vad som gjordes innan du markerar som åtgärdat.");
+    const setS=(st,needNote)=>{if(needNote&&!note.value.trim()){err.hidden=false;return}
+      const who=ROLE_NAMES[state.role].split(" ")[0];p.status=st;p.hist.push([now(),who+": "+ST[st][0].toLowerCase()+(note.value.trim()?" – "+note.value.trim():"")]);toast("Status: "+ST[st][0])};
+    const kids=[el("div",{},el("span",{class:"pill s-"+ST[p.status][1]},ST[p.status][0])),
+      el("p",{style:"margin:0"},p.text),
+      el("small",{class:"empty"},"Loggad av "+p.by+" kl. "+p.time)];
+    if(p.rec)kids.push(el("div",{class:"warn"},"↻ Samma problem "+p.rec+" gånger senaste 30 dagarna. Senaste åtgärd: tekniker bytte låscylinder 12 nov."));
+    kids.push(el("div",{class:"sec"},"Historik"),el("div",{class:"hist"},...p.hist.map(h=>el("div",{},el("span",{},h[0]),h[1]))));
+    if(state.role!=="rutt"&&p.status!=="done"){kids.push(el("label",{},"Vad gjordes?",note),err,el("div",{class:"row"},
+      el("button",{class:"btn",on:{click:()=>setS("done",true)}},"Åtgärdat"),
+      el("button",{class:"btn ghost",on:{click:()=>setS("unclear",false)}},"Oklart")))}
+    s.replaceChildren(...kids)},
+  overlamning(){bar("Överlämning skift 2 → 3","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
+    const open=state.problems.filter(p=>p.status!=="done");
+    const com=el("textarea",{id:"com",placeholder:"t.ex. Tekniker kommer 06:00"});
+    const kids=[el("div",{class:"sec"},"Följer med till nästa skift"),...open.map(p=>el("label",{class:"check"},el("input",{type:"checkbox",checked:""}),p.place+" – "+ST[p.status][0].toLowerCase()))];
+    if(!state.handed){kids.push(el("label",{},"Kommentar till nästa skift",com),el("button",{class:"btn",on:{click:()=>{state.handed=true;toast("Överlämnat till skift 3")}}},"Lämna över"))}
+    else{kids.push(el("div",{class:"sec"},"Nästa skiftledare"),
+      state.acked?el("p",{class:"s-done",style:"margin:0;font-weight:600"},"✓ Kvitterad av Maria kl. "+state.acked)
+        :el("p",{class:"s-work",style:"margin:0;font-weight:600"},"Väntar på kvittering"),
+      state.acked?null:el("button",{class:"btn ghost",on:{click:()=>{state.acked=now();toast("Maria har kvitterat överlämningen")}}},"Visa som nästa skiftledare och kvittera"))}
+    s.replaceChildren(...kids)},
+  monster(){bar("Mönster: Göteborg–Kiel","Senaste 30 dagarna",null);const s=$("#screen");
+    const data=[["Hytt",14],["Skyltning",8],["Butik",5],["Wifi",3]];const max=14;
+    s.replaceChildren(el("label",{},"Period",el("select",{id:"period"},el("option",{},"30 dagar"),el("option",{},"7 dagar"),el("option",{},"90 dagar"))),
+      el("div",{class:"sec"},"Per kategori"),
+      el("div",{class:"bars"},...data.map(([k,v])=>el("div",{},el("span",{},k),el("i",{style:"width:"+(v/max*100)+"%"}),el("span",{},String(v))))),
+      el("div",{class:"sec"},"Mest återkommande"),
+      ...state.problems.filter(p=>p.rec).sort((a,b)=>b.rec-a.rec).map(card))},
+  meddelande(){bar("Meddelande till passagerare","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
+    const t=el("textarea",{id:"mtxt",maxlength:"160"},"Restaurangen stänger 21:00 ikväll.");
+    const c=el("small",{class:"empty"});const upd=()=>c.textContent=t.value.length+" / 160 tecken";t.addEventListener("input",upd);upd();
+    s.replaceChildren(el("label",{},"Meddelande",t),c,
+      el("label",{},"Visas till",el("select",{id:"until"},el("option",{},"21:00"),el("option",{},"Ankomst"))),
+      el("button",{class:"btn",on:{click:()=>{if(!t.value.trim())return;state.messages.unshift({time:now(),text:t.value.trim()});toast("Meddelandet är skickat till avgången")}}},"Skicka"),
+      el("button",{class:"btn ghost",on:{click:()=>go("passagerare")}},"Se som passagerare"))},
+  passagerare(){bar("Din resa","Göteborg → Kiel 18:45",state.role==="skiftledare"?()=>go("meddelande"):null);const s=$("#screen");
+    s.replaceChildren(el("div",{class:"sec"},"Meddelanden från besättningen"),
+      ...state.messages.map(m=>el("div",{class:"msg"},el("small",{},m.time),el("p",{style:"margin:2px 0 0"},m.text))))}
+};
+function start(role){state.role=role;state.handed=false;state.acked=false;go(role==="rutt"?"monster":role==="passagerare"?"passagerare":"avgang")}
+function render(){views[state.view]();foot();const old=$(".toast");if(old)old.remove();if(state.toast)$("#phone").append(el("div",{class:"toast",role:"status"},state.toast))}
+document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{state.role=null;go("login");$("#roll")&&($("#roll").value=b.dataset.role==="passagerare"?"personal":b.dataset.role);if(b.dataset.role==="passagerare")start("passagerare")}));
+render();
+</script>
+
+</body>
+</html>
