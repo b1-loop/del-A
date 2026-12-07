@@ -1,7 +1,9 @@
 # 05 – Design
 
 ## Skisser
-<!-- Lägg foton på pappersskisser här, t.ex. skiss-1.jpg -->
+Lo-fi skiss av huvudflödet innan wireframes och prototyp: personalen loggar, skiftledaren stänger och lämnar över. Skissen är digital och gjord med AI (se [AI-loggen](../ai-logg.md)), inte på papper.
+
+<img src="skiss-1-huvudflode.png" width="900" alt="Skiss av huvudflödet: öppna problem, logga problem, stänga problem och överlämning">
 
 ### Skärmdumpar från prototypen
 Tagna från den klickbara prototypen med påhittad data, efter kundens svar.
