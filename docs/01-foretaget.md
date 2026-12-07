@@ -15,7 +15,7 @@ Ombord och i hamn jobbar många med olika roller: personal, skiftledare och rutt
 ## Intressenter
 | Intressent | Intresse / vad de vill ha ut | Påverkan |
 |---|---|---|
-| Personal ombord och i hamn | Ett enkelt sätt att logga problem och veta vad som redan är känt | Hög, de använder systemet mest |
+| Personal ombord och i hamn | Ett enkelt sätt att logga problem i mobilen och veta vad som redan är känt | Hög, de använder systemet mest |
 | Skiftledare | Kunna lämna över öppna problem till nästa skift | Hög |
 | Ruttansvarig | Se vilka problem som återkommer över tid | Medel |
 | Driftchef ombordservice (Robin, kunden) | Färre återkommande problem och nöjdare passagerare | Hög, beställer och prioriterar |
@@ -41,19 +41,25 @@ Ombord och i hamn jobbar många med olika roller: personal, skiftledare och rutt
 - **Frustrationer:** Får bara höra om problemen i efterhand och i lösa ord. Hon kan inte se om samma fel har hänt tio gånger eller en gång.
 - **Citat:** "Jag vill veta vad som händer om och om igen, inte bara vad som hände igår."
 
-## Antaganden
-- All personal har en egen telefon som de kan använda i jobbet (kontrolleras med kundfråga 2).
-- Passagerare loggar inte in, utan läser bara meddelanden (kontrolleras med kundfråga 8).
+## Antaganden och vad kunden bekräftade
+| Antagande | Kundens svar |
+|---|---|
+| All personal har en egen telefon som de kan använda i jobbet | **Bekräftat:** alla har en egen jobbtelefon och en egen inloggning (kundfråga 2). |
+| Passagerare loggar inte in, utan läser bara meddelanden | **Bekräftat:** en publik sida per avgång utan inloggning (kundfråga 8). |
+| Oklart om systemet måste fungera utan uppkoppling ute till sjöss | **Inte i första versionen:** vi utgår från att det finns uppkoppling (kundfråga 10). |
 
 ## Problemet i en mening
 Det finns inget system som samlar och sammanfattar serviceproblemen ombord, så informationen försvinner vid skiftbyten och samma problem kommer tillbaka resa efter resa.
 
 ## Scope
 ### Med
-- Logga service- och komfortproblem per avgång
+- Logga service- och komfortproblem på ett fartyg eller i en terminal
+- Stänga problem och söka fram dem i arkivet
 - Lämna över öppna problem mellan skift
 - Se problem som återkommer över tid
 - Korta meddelanden till passagerare, t.ex. att restaurangen stänger tidigare
 
 ### Inte med
-- Säkerhetsrapportering till sjöss (strikt reglerad och utanför uppdraget)
+- Säkerhetsrapportering till sjöss (strikt reglerad och utanför uppdraget). Appen hänvisar till den vanliga säkerhetsrapporteringen.
+- Offline-stöd i första versionen
+- Koppling till bokningssystemet eller Mina Resor

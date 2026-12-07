@@ -1,8 +1,8 @@
 # Wireframes
 
-Lo-fi wireframes för mobil, eftersom personalen antas använda sin egen telefon (se kundfråga 2). Vyerna justeras när kunden har svarat.
+Lo-fi wireframes för mobil. All personal har en egen jobbtelefon, och att logga ett problem måste fungera i mobilen (kundfråga 2). Vyerna bygger på kundens svar i [02 – Kundfrågor](../02-kundfragor.md). Fartyget M/S Nordvåg är påhittat.
 
-Roller: **Personal** (Ida), **Skiftledare** (Anton), **Ruttansvarig**, **Passagerare** (läser bara).
+Roller: **Personal** (Ida ombord, Omar i terminalen), **Skiftledare** (Anton), **Ruttansvarig** (Sara), **Passagerare** (läser bara).
 
 ---
 
@@ -21,35 +21,36 @@ Roller: **Personal** (Ida), **Skiftledare** (Anton), **Ruttansvarig**, **Passage
 │  Glömt lösenord?          │
 └───────────────────────────┘
 ```
-Efter inloggning skickas man till startvyn för sin roll.
+Varje person har en egen inloggning. Efter inloggningen visas startvyn för rollen och arbetsplatsen.
 
 ---
 
-## V2 – Min avgång (Personal, Skiftledare)
+## V2 – Öppna problem på min arbetsplats (Personal, Skiftledare)
 ```
 ┌───────────────────────────┐
-│ ☰  Göteborg → Kiel   ⟳    │
-│    30 nov 18:45 · Skift 2 │
+│ ☰  M/S Nordvåg            │
+│    Göteborg → Kiel 18:45  │
 ├───────────────────────────┤
 │ Öppna problem (3)         │
 │ ┌───────────────────────┐ │
-│ │ 🔴 Hytt 7214 går ej   │ │
-│ │    att låsa · 19:10   │ │
-│ │    ↻ Återkommande     │ │
+│ │▌Hytt 7312 – hytt      │ │
+│ │ Öppen · 19:10 · Ida   │ │
+│ │ ↻ Återkommande        │ │
 │ └───────────────────────┘ │
 │ ┌───────────────────────┐ │
-│ │ 🟡 Butik däck 7: skylt│ │
-│ │    säger öppet · 20:02│ │
+│ │▌Butik däck 7 – butik  │ │
+│ │ Öppen · 28 nov · Omar │ │
+│ │ Följer med från 28 nov│ │
 │ └───────────────────────┘ │
 │ ┌───────────────────────┐ │
-│ │ ⚪ Oklart: wifi café  │ │
+│ │▌Café däck 8 – wifi    │ │
 │ └───────────────────────┘ │
-│ Åtgärdade (5)        ▸    │
 │                           │
 │   [ + Logga problem ]     │
+│   [ Arkiv ]               │
 └───────────────────────────┘
 ```
-Ida ser direkt om problemet redan är loggat, innan hon loggar ett nytt.
+Problemen hör till fartyget och följer med till nästa avgång tills de stängs. I terminalen visar rubriken "Terminal Göteborg" och terminalens problem i stället (kundfråga 3). Stängda problem visas inte här utan i arkivet.
 
 ---
 
@@ -57,49 +58,52 @@ Ida ser direkt om problemet redan är loggat, innan hon loggar ett nytt.
 ```
 ┌───────────────────────────┐
 │ ←  Logga problem          │
+│    M/S Nordvåg · 18:45    │
 ├───────────────────────────┤
 │ Kategori                  │
 │ [ Hytt              ▾ ]   │
-│ Plats                     │
-│ [ Hytt 7214            ]  │
-│ Beskrivning               │
 │ ┌───────────────────────┐ │
-│ │ Låset fungerar inte,  │ │
-│ │ passageraren flyttad  │ │
+│ │ ⚠ Säkerhet loggas inte│ │
+│ │ här. Använd säkerhets-│ │
+│ │ rapporteringen.       │ │
 │ └───────────────────────┘ │
-│ [ 📷 Lägg till bild ]     │
-│                           │
-│ ⚠ Är det en säkerhetsfråga│
-│   → följ säkerhetsrutinen │
+│ Plats                     │
+│ [ Hytt 7312            ]  │
+│ Beskrivning               │
+│ [ Låset går inte att   ]  │
+│ [ låsa                 ]  │
 │                           │
 │      [   Spara   ]        │
 └───────────────────────────┘
 ```
-Avgången fylls i automatiskt. Varningen om säkerhet hör ihop med kundfråga 9.
+Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivalet (kundfråga 9). Om samma kategori och plats redan är öppen visas en dubblettvarning med knappen **[ Kommentera befintligt ]**.
 
 ---
 
-## V4 – Problemdetalj (Personal, Skiftledare)
+## V4 – Problemdetalj (Personal, Skiftledare, Ruttansvarig)
 ```
 ┌───────────────────────────┐
-│ ←  Hytt 7214 går ej att   │
-│    låsa                   │
+│ ←  Hytt 7312              │
+│    Hytt                   │
 ├───────────────────────────┤
-│ Status:  🔴 Ej åtgärdat   │
-│ Loggad: Ida · 19:10       │
-│ ↻ Samma problem 3 ggr     │
-│   senaste 30 dagarna  ▸   │
+│ (Öppen)                   │
+│ Låset går inte att låsa.  │
+│ Loggad av Ida kl. 19:10   │
+│ ↻ Återkommande: 3 gånger  │
+│   på 30 dagar  [Arkiv ▸]  │
 ├───────────────────────────┤
 │ Historik                  │
 │ 19:10 Ida: loggade        │
 │ 19:40 Ida: tekniker kallad│
 ├───────────────────────────┤
-│ [ Åtgärdat ] [ Oklart ]   │
 │ Vad gjordes? (krävs)      │
 │ [_____________________]   │
+│ [ Åtgärdad ]              │
+│ [ Kan inte åtgärdas       │
+│   ombord ]                │
 └───────────────────────────┘
 ```
-Statusarna kommer från kundfråga 5 och kan ändras efter svaret.
+Bara skiftledaren ser knapparna för att stänga (kundfråga 1). Personalen ser i stället **[ Lägg till kommentar ]**, och ruttansvarig ser bara historiken. De tre statusarna kommer från kundfråga 5.
 
 ---
 
@@ -109,15 +113,13 @@ Statusarna kommer från kundfråga 5 och kan ändras efter svaret.
 │ ←  Överlämning skift 2→3  │
 ├───────────────────────────┤
 │ Öppna problem som följer  │
-│ med till nästa skift:     │
-│ ☑ Hytt 7214 – ej låsbar   │
-│ ☑ Butik däck 7 – skylt    │
-│ ☑ Wifi café – oklart      │
+│ med till nästa skift (3): │
+│ • Hytt 7312 ↻             │
+│ • Butik däck 7            │
+│ • Café däck 8             │
 ├───────────────────────────┤
 │ Kommentar till nästa skift│
-│ ┌───────────────────────┐ │
-│ │ Tekniker kommer 06:00 │ │
-│ └───────────────────────┘ │
+│ [ Tekniker kommer 06:00 ] │
 │                           │
 │  [ Lämna över ]           │
 ├───────────────────────────┤
@@ -125,7 +127,7 @@ Statusarna kommer från kundfråga 5 och kan ändras efter svaret.
 │ ⏳ Ej kvitterad            │
 └───────────────────────────┘
 ```
-Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
+Alla öppna problem följer alltid med och kan inte väljas bort. Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 
 ---
 
@@ -134,6 +136,7 @@ Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 ┌───────────────────────────┐
 │ ☰  Mönster: Göteborg–Kiel │
 │ Period: [ 30 dagar ▾ ]    │
+│ Plats:  [ Alla      ▾ ]   │
 ├───────────────────────────┤
 │ Per kategori              │
 │ Hytt      ██████████ 14   │
@@ -142,12 +145,14 @@ Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 │ Wifi      ██          3   │
 ├───────────────────────────┤
 │ Mest återkommande         │
-│ 1. Hytt 7214 lås    (6)   │
-│ 2. Skylt terminal B (4)   │
-│ 3. Butik däck 7     (3)   │
+│ 1. Hytt 7312         (3)  │
+│    M/S Nordvåg            │
+│ 2. Gate B, skylt     (3)  │
+│    Terminal Göteborg      │
 │                     ▸     │
 └───────────────────────────┘
 ```
+Återkommande = samma kategori och plats inom 30 dagar (kundfråga 6). Filtret "Plats" väljer ett fartyg eller en terminal.
 
 ---
 
@@ -155,21 +160,21 @@ Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 ```
 ┌───────────────────────────┐
 │ ←  Meddelande             │
+│    Göteborg → Kiel 18:45  │
 ├───────────────────────────┤
-│ Avgång: Göteborg → Kiel   │
-│         30 nov 18:45      │
-│ Meddelande (max 160 tkn)  │
+│ Meddelande                │
 │ ┌───────────────────────┐ │
 │ │ Restaurangen stänger  │ │
 │ │ 21:00 ikväll.         │ │
 │ └───────────────────────┘ │
+│ 34 / 200 tecken           │
 │ Visas till: [ 21:00 ▾ ]   │
 │                           │
-│ Förhandsvisning ▸         │
 │      [   Skicka   ]       │
+│  [ Se som passagerare ]   │
 └───────────────────────────┘
 ```
-Vem som får skicka och var meddelandet visas avgörs av kundfråga 1 och 8.
+Bara skiftledaren skickar meddelanden, och de får vara högst 200 tecken (kundfråga 1 och 8).
 
 ---
 
@@ -188,14 +193,41 @@ Vem som får skicka och var meddelandet visas avgörs av kundfråga 1 och 8.
 │ stängd.                   │
 └───────────────────────────┘
 ```
-Passagerarna läser bara och loggar inte in, så länge kundfråga 8 inte säger något annat.
+En publik sida för avgången utan inloggning och utan koppling till Mina Resor (kundfråga 8).
+
+---
+
+## V9 – Arkiv (Personal, Skiftledare, Ruttansvarig)
+```
+┌───────────────────────────┐
+│ ←  Arkiv                  │
+│    M/S Nordvåg            │
+├───────────────────────────┤
+│ Sök                       │
+│ [ hytt 7312            ]  │
+│ Period: [ Senaste året ▾ ]│
+├───────────────────────────┤
+│ 3 träffar                 │
+│ ┌───────────────────────┐ │
+│ │▌Hytt 7312 – hytt      │ │
+│ │ Åtgärdad 12 nov       │ │
+│ │ "Bytte låscylinder"   │ │
+│ └───────────────────────┘ │
+│ ┌───────────────────────┐ │
+│ │▌Hytt 7312 – hytt      │ │
+│ │ Kan inte åtg. ombord  │ │
+│ └───────────────────────┘ │
+└───────────────────────────┘
+```
+Inget raderas. Stängda problem arkiveras och går att söka fram minst ett år bakåt (kundfråga 4).
 
 ---
 
 ## Huvudflöde per roll
 | Roll | Flöde |
 |---|---|
-| Personal (Ida) | V1 → V2 → V3 → V2 → V4 |
-| Skiftledare (Anton) | V1 → V2 → V4 → V5 → V7 |
-| Ruttansvarig | V1 → V6 → V4 |
+| Personal (Ida, fartyg) | V1 → V2 → V3 → V2 → V4 (kommentera) |
+| Personal (Omar, terminal) | V1 → V2 (terminalen) → V3 → V2 |
+| Skiftledare (Anton) | V1 → V2 → V4 (stäng) → V5 → V7 |
+| Ruttansvarig (Sara) | V1 → V6 → V4 → V9 |
 | Passagerare | V8 |

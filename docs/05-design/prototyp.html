@@ -56,8 +56,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .card b{font-weight:600}
 .card small{color:var(--muted);font-size:.8rem}
 .pill{display:inline-block;font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
-.s-open{color:var(--red)}.s-unclear{color:var(--grey)}.s-done{color:var(--green)}.s-work{color:var(--amber)}
-.bg-open{background:var(--red)}.bg-unclear{background:var(--grey)}.bg-done{background:var(--green)}.bg-work{background:var(--amber)}
+.s-open{color:var(--red)}.s-cant{color:var(--amber)}.s-done{color:var(--green)}.s-work{color:var(--amber)}
+.bg-open{background:var(--red)}.bg-cant{background:var(--amber)}.bg-done{background:var(--green)}
+.warn.strong{border-left-color:var(--red);font-weight:500}
+.dup{display:grid;gap:8px}
+.carried{color:var(--muted);font-size:.78rem}
 .rec{color:var(--buoy);font-size:.78rem;font-weight:600}
 .warn{background:var(--sunk);border-left:3px solid var(--buoy);padding:8px 10px;font-size:.82rem;border-radius:0 8px 8px 0}
 .hist{font-size:.84rem;display:grid;gap:4px;font-variant-numeric:tabular-nums}
@@ -81,15 +84,16 @@ body.shot{padding:0}body.shot .brief{display:none}body.shot .wrap{display:block}
   <section class="brief">
     <div class="tag">Del A · 05 Design · klickbar prototyp</div>
     <h1>Serviceloggen</h1>
-    <p>Prototyp för att logga service- och komfortproblem per avgång, lämna över dem mellan skift och se vad som återkommer. Fiktivt case. All data är påhittad.</p>
+    <p>Prototyp för att logga service- och komfortproblem på ett fartyg eller i en terminal, lämna över dem mellan skift och se vad som återkommer. Fiktivt case. Fartyget och all data är påhittade.</p>
     <p>Välj en roll för att börja dess huvudflöde, eller logga in i telefonen.</p>
     <div class="roles" id="roles">
-      <button class="role" data-role="personal"><i></i><b>Personal (Ida)</b><span>V1 → V2 → V3 → V2 → V4</span></button>
+      <button class="role" data-role="personal"><i></i><b>Personal ombord (Ida)</b><span>V1 → V2 → V3 → V2 → V4</span></button>
+      <button class="role" data-role="hamn"><i></i><b>Personal i terminalen (Omar)</b><span>V1 → V2 → V3 → V2</span></button>
       <button class="role" data-role="skiftledare"><i></i><b>Skiftledare (Anton)</b><span>V1 → V2 → V4 → V5 → V7</span></button>
-      <button class="role" data-role="rutt"><i></i><b>Ruttansvarig</b><span>V1 → V6 → V4</span></button>
+      <button class="role" data-role="rutt"><i></i><b>Ruttansvarig (Sara)</b><span>V1 → V6 → V4 → V9</span></button>
       <button class="role" data-role="passagerare"><i></i><b>Passagerare</b><span>V8</span></button>
     </div>
-    <p class="note">Lo-fi prototyp. Statusar, roller och var meddelanden visas bygger på antaganden som justeras efter kundens svar.</p>
+    <p class="note">Lo-fi prototyp, uppdaterad efter kundens svar: problem hör till ett fartyg eller en terminal, bara skiftledaren stänger problem, stängda problem arkiveras och säkerhet loggas inte här.</p>
   </section>
 
   <div class="phone" id="phone" aria-live="polite">
@@ -100,116 +104,177 @@ body.shot{padding:0}body.shot .brief{display:none}body.shot .wrap{display:block}
 </div>
 
 <script>
-const ROLE_NAMES={personal:"Ida · Personal",skiftledare:"Anton · Skiftledare",rutt:"Sara · Ruttansvarig",passagerare:"Passagerare"};
-const ST={open:["Ej åtgärdat","open"],work:["Pågår","work"],unclear:["Oklart","unclear"],done:["Åtgärdat","done"]};
+const WP={
+  nordvag:{name:"M/S Nordvåg",sub:"Göteborg → Kiel 18:45 · skift 2",ship:true},
+  terminal:{name:"Terminal Göteborg",sub:"Hamn · skift 2",ship:false}
+};
+const ROLES={
+  personal:{name:"Ida",title:"Personal",wp:"nordvag"},
+  hamn:{name:"Omar",title:"Personal",wp:"terminal"},
+  skiftledare:{name:"Anton",title:"Skiftledare",wp:"nordvag"},
+  rutt:{name:"Sara",title:"Ruttansvarig",wp:null},
+  passagerare:{name:"",title:"Passagerare",wp:null}
+};
+const ST={open:["Öppen","open"],done:["Åtgärdad","done"],cant:["Kan inte åtgärdas ombord","cant"]};
+const CATS=["Hytt","Butik","Restaurang","Skyltning","Wifi","Städning","Övrigt"];
 const state={
-  role:null, view:"login", sel:null, from:"avgang", handed:false, acked:false, toast:null,
+  role:null, view:"login", sel:null, from:"avgang", handed:false, acked:false, toast:null, q:"", filter:"alla",
   problems:[
-    {id:1,cat:"Hytt",place:"Hytt 7214",text:"Låset går inte att låsa. Passageraren flyttad till 7230.",status:"open",rec:3,time:"19:10",by:"Ida",hist:[["19:10","Ida: loggade"],["19:40","Ida: tekniker kallad"]]},
-    {id:2,cat:"Butik",place:"Butik däck 7",text:"Butiken har stängt men skylten säger öppet.",status:"work",rec:0,time:"20:02",by:"Ida",hist:[["20:02","Ida: loggade"]]},
-    {id:3,cat:"Wifi",place:"Café däck 8",text:"Passagerare säger att wifi inte fungerar. Kan inte återskapa.",status:"unclear",rec:0,time:"20:30",by:"Omar",hist:[["20:30","Omar: loggade"]]},
-    {id:4,cat:"Skyltning",place:"Terminal B",text:"Skylt pekar mot fel gate.",status:"done",rec:4,time:"17:50",by:"Ida",hist:[["17:50","Ida: loggade"],["18:15","Anton: åtgärdat – skylten vriden rätt"]]}
+    {id:1,wp:"nordvag",cat:"Hytt",place:"Hytt 7312",text:"Låset går inte att låsa. Passageraren flyttad till 7330.",status:"open",days:0,time:"19:10",by:"Ida",hist:[["19:10","Ida: loggade"],["19:40","Ida: tekniker kallad"]]},
+    {id:2,wp:"nordvag",cat:"Butik",place:"Butik däck 7",text:"Butiken har stängt men skylten säger öppet.",status:"open",days:2,time:"28 nov",by:"Ida",carried:true,hist:[["28 nov","Ida: loggade"],["28 nov","Anton: överlämnat till nästa skift"]]},
+    {id:3,wp:"nordvag",cat:"Wifi",place:"Café däck 8",text:"Passagerare säger att wifi inte fungerar vid fönstren.",status:"open",days:0,time:"20:30",by:"Ida",hist:[["20:30","Ida: loggade"]]},
+    {id:4,wp:"terminal",cat:"Skyltning",place:"Gate B",text:"Skylten pekar mot fel gate.",status:"open",days:0,time:"17:50",by:"Omar",hist:[["17:50","Omar: loggade"]]},
+    {id:5,wp:"terminal",cat:"Städning",place:"Toalett entréhall",text:"Pappershållaren är tom och går inte att fylla på.",status:"open",days:0,time:"16:20",by:"Omar",hist:[["16:20","Omar: loggade"]]},
+    {id:6,wp:"nordvag",cat:"Hytt",place:"Hytt 7312",text:"Låset hakar upp sig.",status:"done",days:25,time:"12 nov",by:"Ida",note:"Bytte låscylinder.",hist:[["12 nov","Ida: loggade"],["12 nov","Anton: åtgärdad – bytte låscylinder"]]},
+    {id:7,wp:"nordvag",cat:"Hytt",place:"Hytt 7312",text:"Dörren går inte att stänga ordentligt.",status:"cant",days:17,time:"20 nov",by:"Ida",note:"Dörrkarmen är skev. Kräver varvet, beställt.",hist:[["20 nov","Ida: loggade"],["20 nov","Anton: kan inte åtgärdas ombord – dörrkarmen är skev"]]},
+    {id:8,wp:"terminal",cat:"Skyltning",place:"Gate B",text:"Skylten har lossnat.",status:"done",days:19,time:"18 nov",by:"Omar",note:"Skruvade fast skylten.",hist:[["18 nov","Omar: loggade"],["18 nov","Lena: åtgärdad – skruvade fast skylten"]]},
+    {id:9,wp:"terminal",cat:"Skyltning",place:"Gate B",text:"Skylten är vriden.",status:"done",days:12,time:"25 nov",by:"Omar",note:"Vred skylten rätt.",hist:[["25 nov","Omar: loggade"],["25 nov","Lena: åtgärdad – vred skylten rätt"]]},
+    {id:10,wp:"nordvag",cat:"Restaurang",place:"Restaurang däck 9",text:"Kaffemaskinen läcker.",status:"done",days:40,time:"28 okt",by:"Ida",note:"Bytte packning.",hist:[["28 okt","Ida: loggade"],["28 okt","Anton: åtgärdad – bytte packning"]]}
   ],
   messages:[{time:"19:30",text:"Butiken på däck 7 är stängd ikväll."}]
 };
 const $=s=>document.querySelector(s);
 const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="on")for(const[ev,fn]of Object.entries(v))e.addEventListener(ev,fn);else if(k==="class")e.className=v;else e.setAttribute(k,v)}for(const k of kids.flat())if(k!=null)e.append(k.nodeType?k:document.createTextNode(k));return e};
 const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const me=()=>ROLES[state.role];
+const myWp=()=>me().wp;
+// Samma problem = samma arbetsplats, kategori och plats (kundfråga 6)
+const key=p=>p.wp+"|"+p.cat+"|"+p.place.trim().toLowerCase().replace(/\s+/g," ");
+const recCount=p=>state.problems.filter(q=>key(q)===key(p)&&q.days<=30).length;
+const inScope=p=>state.role==="rutt"?(state.filter==="alla"||p.wp===state.filter):p.wp===myWp();
 function go(view,extra={}){Object.assign(state,{view},extra);render()}
 function toast(t){state.toast=t;render();clearTimeout(toast.h);toast.h=setTimeout(()=>{state.toast=null;render()},2200)}
-function bar(title,sub,back){const b=$("#bar");b.replaceChildren(
+function bar(title,sub,back){$("#bar").replaceChildren(
   back?el("button",{class:"icon","aria-label":"Tillbaka",on:{click:back}},"←"):el("span",{class:"icon","aria-hidden":"true"},"☰"),
   el("h2",{},title,sub?el("small",{},sub):null))}
 function foot(){const f=$("#foot");
   if(!state.role){f.replaceChildren(el("span",{},"Fiktiv data"),el("span",{},"V1"));return}
-  f.replaceChildren(el("span",{},ROLE_NAMES[state.role]),el("button",{on:{click:()=>go("login",{role:null})}},"Byt roll"))}
-function card(p){return el("button",{class:"card",on:{click:()=>go("detalj",{sel:p.id,from:state.view})}},
+  f.replaceChildren(el("span",{},[me().name,me().title].filter(Boolean).join(" · ")),el("button",{on:{click:()=>go("login",{role:null})}},"Byt roll"))}
+function card(p){const n=recCount(p);return el("button",{class:"card",on:{click:()=>go("detalj",{sel:p.id,from:state.view})}},
   el("span",{class:"stripe bg-"+ST[p.status][1]}),
   el("b",{},p.place+" – "+p.cat.toLowerCase()),
-  el("small",{},el("span",{class:"pill s-"+ST[p.status][1]},ST[p.status][0]),p.time+" · "+p.by),
-  p.rec?el("span",{class:"rec"},"↻ Återkommande, "+p.rec+" gånger senaste 30 dagarna"):null)}
+  el("small",{},el("span",{class:"pill s-"+ST[p.status][1]},ST[p.status][0]),p.time+" · "+p.by+(state.role==="rutt"?" · "+WP[p.wp].name:"")),
+  p.status!=="open"&&p.note?el("small",{},"”"+p.note+"”"):
+  n>1?el("span",{class:"rec"},"↻ Återkommande: "+n+" gånger på 30 dagar"):
+  p.carried?el("span",{class:"carried"},"Följer med från "+p.time):null)}
+const openFirst=(a,b)=>(recCount(b)>1)-(recCount(a)>1)||b.days-a.days;
 
 const views={
-  login(){bar("Serviceloggen","Logga in");const s=$("#screen");
-    const sel=el("select",{id:"roll"},el("option",{value:"personal"},"Personal (Ida)"),el("option",{value:"skiftledare"},"Skiftledare (Anton)"),el("option",{value:"rutt"},"Ruttansvarig (Sara)"));
-    s.replaceChildren(
+  login(){bar("Serviceloggen","Logga in");
+    const sel=el("select",{id:"roll"},el("option",{value:"personal"},"Personal ombord (Ida)"),el("option",{value:"hamn"},"Personal i terminalen (Omar)"),el("option",{value:"skiftledare"},"Skiftledare (Anton)"),el("option",{value:"rutt"},"Ruttansvarig (Sara)"));
+    $("#screen").replaceChildren(
       el("label",{},"Anställningsnummer",el("input",{id:"anr",value:"SL-10423",autocomplete:"off"})),
       el("label",{},"Lösenord",el("input",{id:"pw",type:"password",value:"prototyp"})),
       el("label",{},"Roll (bara i prototypen)",sel),
       el("button",{class:"btn",on:{click:()=>start(sel.value)}},"Logga in"),
       el("div",{class:"sec"},"Inte personal?"),
       el("button",{class:"btn ghost",on:{click:()=>start("passagerare")}},"Visa meddelanden för min resa"))},
-  avgang(){bar("Göteborg → Kiel","30 nov 18:45 · skift 2",null);const s=$("#screen");
-    const open=state.problems.filter(p=>p.status!=="done"),done=state.problems.filter(p=>p.status==="done");
+  avgang(){const w=WP[myWp()];bar(w.name,w.sub,null);
+    const open=state.problems.filter(p=>p.wp===myWp()&&p.status==="open").sort(openFirst);
     const kids=[el("div",{class:"sec"},"Öppna problem ("+open.length+")"),...open.map(card)];
-    if(!open.length)kids.push(el("p",{class:"empty"},"Inga öppna problem på den här avgången."));
-    kids.push(el("div",{class:"sec"},"Åtgärdade ("+done.length+")"),...done.map(card));
+    if(!open.length)kids.push(el("p",{class:"empty"},"Inga öppna problem här."));
+    kids.push(el("p",{class:"empty",style:"margin:0"},w.ship?"Öppna problem följer med fartyget till nästa avgång tills skiftledaren stänger dem.":"Problem i terminalen hör till terminalen och inte till en avgång."));
     kids.push(el("button",{class:"btn",on:{click:()=>go("logga")}},"+ Logga problem"));
-    if(state.role==="skiftledare")kids.push(el("div",{class:"row"},
-      el("button",{class:"btn ghost",on:{click:()=>go("overlamning")}},"Överlämning"),
-      el("button",{class:"btn ghost",on:{click:()=>go("meddelande")}},"Meddelande")));
-    s.replaceChildren(...kids)},
-  logga(){bar("Logga problem","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
-    const cat=el("select",{id:"cat"},...["Hytt","Butik","Restaurang","Skyltning","Wifi","Städning","Övrigt"].map(c=>el("option",{},c)));
-    const place=el("input",{id:"place",placeholder:"t.ex. Hytt 7214"});
+    const row=[el("button",{class:"btn ghost",on:{click:()=>go("arkiv",{q:""})}},"Arkiv")];
+    if(state.role==="skiftledare")row.unshift(el("button",{class:"btn ghost",on:{click:()=>go("overlamning")}},"Överlämning"),el("button",{class:"btn ghost",on:{click:()=>go("meddelande")}},"Meddelande"));
+    kids.push(el("div",{class:"row"},...row));
+    $("#screen").replaceChildren(...kids)},
+  logga(){const w=WP[myWp()];bar("Logga problem",w.name+(w.ship?" · 18:45":""),()=>go("avgang"));const s=$("#screen");
+    const cat=el("select",{id:"cat"},el("option",{value:""},"Välj kategori"),...CATS.map(c=>el("option",{},c)));
+    const place=el("input",{id:"place",placeholder:"t.ex. Hytt 7312"});
     const txt=el("textarea",{id:"txt",placeholder:"Vad är fel? Vad har du gjort hittills?"});
-    const err=el("p",{class:"err",hidden:""},"Fyll i plats och beskrivning.");
-    s.replaceChildren(el("label",{},"Kategori",cat),el("label",{},"Plats",place),el("label",{},"Beskrivning",txt),
-      el("button",{class:"btn ghost",on:{click:()=>toast("Bilduppladdning visas i nästa version")}},"Lägg till bild"),
-      el("div",{class:"warn"},"Är det en säkerhetsfråga? Följ den vanliga säkerhetsrutinen. Den här loggen gäller bara service och komfort."),
-      err,
+    const err=el("p",{class:"err",hidden:""},"Välj kategori och fyll i plats och beskrivning.");
+    const dup=el("div",{class:"dup",hidden:""});
+    const save=()=>{const t=now(),p={id:Date.now(),wp:myWp(),cat:cat.value,place:place.value.trim(),text:txt.value.trim(),status:"open",days:0,time:t,by:me().name,hist:[[t,me().name+": loggade"]]};
+      state.problems.unshift(p);state.view="avgang";toast(recCount(p)>1?"Sparat. Markerat som återkommande.":"Problemet är loggat")};
+    s.replaceChildren(el("label",{},"Kategori",cat),
+      el("div",{class:"warn strong"},"⚠ Säkerhetsfrågor loggas inte här. Använd den vanliga säkerhetsrapporteringen. Är du osäker, fråga skiftledaren."),
+      el("label",{},"Plats",place),el("label",{},"Beskrivning",txt),err,dup,
       el("button",{class:"btn",on:{click:()=>{
-        if(!place.value.trim()||!txt.value.trim()){err.hidden=false;return}
-        const rec=state.problems.filter(p=>p.place.toLowerCase()===place.value.trim().toLowerCase()).length;
-        const t=now();
-        state.problems.unshift({id:Date.now(),cat:cat.value,place:place.value.trim(),text:txt.value.trim(),status:"open",rec:rec?rec+1:0,time:t,by:state.role==="skiftledare"?"Anton":"Ida",hist:[[t,(state.role==="skiftledare"?"Anton":"Ida")+": loggade"]]});
-        state.view="avgang";toast(rec?"Sparat. Problemet har loggats förut här.":"Problemet är loggat")}}},"Spara"))},
-  detalj(){const p=state.problems.find(x=>x.id===state.sel);
-    bar(p.place,p.cat,()=>go(state.from==="monster"?"monster":"avgang"));const s=$("#screen");
-    const note=el("textarea",{id:"note",placeholder:"Vad gjordes?"});const err=el("p",{class:"err",hidden:""},"Skriv vad som gjordes innan du markerar som åtgärdat.");
-    const setS=(st,needNote)=>{if(needNote&&!note.value.trim()){err.hidden=false;return}
-      const who=ROLE_NAMES[state.role].split(" ")[0];p.status=st;p.hist.push([now(),who+": "+ST[st][0].toLowerCase()+(note.value.trim()?" – "+note.value.trim():"")]);toast("Status: "+ST[st][0])};
+        if(!cat.value||!place.value.trim()||!txt.value.trim()){err.hidden=false;return}
+        err.hidden=true;
+        const k=key({wp:myWp(),cat:cat.value,place:place.value});
+        const same=state.problems.find(p=>p.status==="open"&&key(p)===k);
+        if(same&&dup.hidden){dup.hidden=false;dup.replaceChildren(
+          el("div",{class:"warn"},"Det finns redan ett öppet problem: "+same.place+" – "+same.cat.toLowerCase()+", loggat "+same.time+" av "+same.by+". Lägg hellre till en kommentar där."),
+          el("div",{class:"row"},el("button",{class:"btn ghost",on:{click:()=>go("detalj",{sel:same.id,from:"avgang"})}},"Kommentera befintligt"),
+            el("button",{class:"btn ghost",on:{click:save}},"Spara ändå")));return}
+        save()}}},"Spara"))},
+  detalj(){const p=state.problems.find(x=>x.id===state.sel);const n=recCount(p);
+    bar(p.place,p.cat+" · "+WP[p.wp].name,()=>go(state.from));const s=$("#screen");
     const kids=[el("div",{},el("span",{class:"pill s-"+ST[p.status][1]},ST[p.status][0])),
       el("p",{style:"margin:0"},p.text),
-      el("small",{class:"empty"},"Loggad av "+p.by+" kl. "+p.time)];
-    if(p.rec)kids.push(el("div",{class:"warn"},"↻ Samma problem "+p.rec+" gånger senaste 30 dagarna. Senaste åtgärd: tekniker bytte låscylinder 12 nov."));
+      el("small",{class:"empty"},"Loggad av "+p.by+", "+p.time)];
+    if(n>1)kids.push(el("div",{class:"warn"},"↻ Återkommande: samma kategori och plats "+n+" gånger på 30 dagar. ",
+      el("button",{class:"btn ghost",style:"padding:4px 10px;margin-top:6px",on:{click:()=>go("arkiv",{q:p.place,from:"detalj"})}},"Se tidigare i arkivet")));
     kids.push(el("div",{class:"sec"},"Historik"),el("div",{class:"hist"},...p.hist.map(h=>el("div",{},el("span",{},h[0]),h[1]))));
-    if(state.role!=="rutt"&&p.status!=="done"){kids.push(el("label",{},"Vad gjordes?",note),err,el("div",{class:"row"},
-      el("button",{class:"btn",on:{click:()=>setS("done",true)}},"Åtgärdat"),
-      el("button",{class:"btn ghost",on:{click:()=>setS("unclear",false)}},"Oklart")))}
+    const who=me().name;
+    if(p.status==="open"&&state.role==="skiftledare"){
+      const note=el("textarea",{id:"note",placeholder:"t.ex. Bytte låscylinder"});const err=el("p",{class:"err",hidden:""},"Skriv kort vad som gjordes innan du stänger problemet.");
+      const close=st=>{if(!note.value.trim()){err.hidden=false;return}
+        p.status=st;p.note=note.value.trim();p.hist.push([now(),who+": "+ST[st][0].toLowerCase()+" – "+p.note]);go("avgang");toast(ST[st][0]+". Problemet är arkiverat.")};
+      kids.push(el("label",{},"Vad gjordes? (krävs)",note),err,
+        el("button",{class:"btn",on:{click:()=>close("done")}},"Åtgärdad"),
+        el("button",{class:"btn ghost",on:{click:()=>close("cant")}},"Kan inte åtgärdas ombord"))}
+    else if(p.status==="open"&&(state.role==="personal"||state.role==="hamn")){
+      const note=el("textarea",{id:"note",placeholder:"t.ex. Tekniker kallad"});
+      kids.push(el("label",{},"Kommentar",note),
+        el("button",{class:"btn ghost",on:{click:()=>{if(!note.value.trim())return;p.hist.push([now(),who+": "+note.value.trim()]);note.value="";toast("Kommentaren är sparad")}}},"Lägg till kommentar"),
+        el("p",{class:"empty",style:"margin:0"},"Bara skiftledaren kan stänga ett problem."))}
+    else if(p.status!=="open")kids.push(el("p",{class:"empty",style:"margin:0"},"Stängt och arkiverat. Inget raderas."));
     s.replaceChildren(...kids)},
-  overlamning(){bar("Överlämning skift 2 → 3","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
-    const open=state.problems.filter(p=>p.status!=="done");
+  overlamning(){const w=WP[myWp()];bar("Överlämning skift 2 → 3",w.name,()=>go("avgang"));
+    const open=state.problems.filter(p=>p.wp===myWp()&&p.status==="open").sort(openFirst);
     const com=el("textarea",{id:"com",placeholder:"t.ex. Tekniker kommer 06:00"});
-    const kids=[el("div",{class:"sec"},"Följer med till nästa skift"),...open.map(p=>el("label",{class:"check"},el("input",{type:"checkbox",checked:""}),p.place+" – "+ST[p.status][0].toLowerCase()))];
+    const kids=[el("div",{class:"sec"},"Följer med till nästa skift ("+open.length+")"),
+      ...open.map(p=>el("div",{class:"check"},"• "+p.place+" – "+p.cat.toLowerCase()+(recCount(p)>1?" ↻":""))),
+      el("p",{class:"empty",style:"margin:0"},"Alla öppna problem följer med. Inget kan väljas bort.")];
     if(!state.handed){kids.push(el("label",{},"Kommentar till nästa skift",com),el("button",{class:"btn",on:{click:()=>{state.handed=true;toast("Överlämnat till skift 3")}}},"Lämna över"))}
     else{kids.push(el("div",{class:"sec"},"Nästa skiftledare"),
       state.acked?el("p",{class:"s-done",style:"margin:0;font-weight:600"},"✓ Kvitterad av Maria kl. "+state.acked)
         :el("p",{class:"s-work",style:"margin:0;font-weight:600"},"Väntar på kvittering"),
       state.acked?null:el("button",{class:"btn ghost",on:{click:()=>{state.acked=now();toast("Maria har kvitterat överlämningen")}}},"Visa som nästa skiftledare och kvittera"))}
-    s.replaceChildren(...kids)},
-  monster(){bar("Mönster: Göteborg–Kiel","Senaste 30 dagarna",null);const s=$("#screen");
-    const data=[["Hytt",14],["Skyltning",8],["Butik",5],["Wifi",3]];const max=14;
-    s.replaceChildren(el("label",{},"Period",el("select",{id:"period"},el("option",{},"30 dagar"),el("option",{},"7 dagar"),el("option",{},"90 dagar"))),
+    $("#screen").replaceChildren(...kids)},
+  monster(){bar("Mönster: Göteborg–Kiel","Senaste 30 dagarna",null);
+    const DATA={alla:[["Hytt",14],["Skyltning",8],["Butik",5],["Wifi",3]],nordvag:[["Hytt",14],["Butik",5],["Wifi",3],["Skyltning",2]],terminal:[["Skyltning",6],["Städning",2]]};
+    const data=DATA[state.filter];const max=Math.max(...data.map(d=>d[1]));
+    const f=el("select",{id:"filter",on:{change:e=>go("monster",{filter:e.target.value})}},
+      ...[["alla","Alla arbetsplatser"],["nordvag","M/S Nordvåg"],["terminal","Terminal Göteborg"]].map(([v,t])=>{const o=el("option",{value:v},t);if(v===state.filter)o.selected=true;return o}));
+    const seen=new Set(),rec=state.problems.filter(inScope).filter(p=>recCount(p)>1).sort((a,b)=>recCount(b)-recCount(a)||a.days-b.days).filter(p=>!seen.has(key(p))&&seen.add(key(p)));
+    $("#screen").replaceChildren(
+      el("div",{class:"row"},el("label",{style:"flex:1"},"Period",el("select",{id:"period"},el("option",{},"30 dagar"),el("option",{},"90 dagar"),el("option",{},"1 år"))),el("label",{style:"flex:1"},"Plats",f)),
       el("div",{class:"sec"},"Per kategori"),
       el("div",{class:"bars"},...data.map(([k,v])=>el("div",{},el("span",{},k),el("i",{style:"width:"+(v/max*100)+"%"}),el("span",{},String(v))))),
       el("div",{class:"sec"},"Mest återkommande"),
-      ...state.problems.filter(p=>p.rec).sort((a,b)=>b.rec-a.rec).map(card))},
-  meddelande(){bar("Meddelande till passagerare","Göteborg → Kiel 18:45",()=>go("avgang"));const s=$("#screen");
-    const t=el("textarea",{id:"mtxt",maxlength:"160"},"Restaurangen stänger 21:00 ikväll.");
-    const c=el("small",{class:"empty"});const upd=()=>c.textContent=t.value.length+" / 160 tecken";t.addEventListener("input",upd);upd();
-    s.replaceChildren(el("label",{},"Meddelande",t),c,
+      ...(rec.length?rec.map(card):[el("p",{class:"empty"},"Inga återkommande problem under perioden.")]),
+      el("button",{class:"btn ghost",on:{click:()=>go("arkiv",{q:"",from:"monster"})}},"Arkiv"))},
+  arkiv(){bar("Arkiv",state.role==="rutt"?"Göteborg–Kiel":WP[myWp()].name,()=>go(state.role==="rutt"?"monster":"avgang"));
+    const q=el("input",{id:"q",type:"search",placeholder:"Sök på plats eller kategori",value:state.q});
+    const list=el("div",{style:"display:grid;gap:12px"});
+    const upd=()=>{state.q=q.value;const t=q.value.trim().toLowerCase();
+      const hits=state.problems.filter(p=>p.status!=="open"&&inScope(p)&&(!t||(p.place+" "+p.cat+" "+(p.note||"")).toLowerCase().includes(t))).sort((a,b)=>a.days-b.days);
+      list.replaceChildren(el("div",{class:"sec"},hits.length+" träffar"),...(hits.length?hits.map(card):[el("p",{class:"empty"},"Inga träffar. Prova en bredare sökning.")]))};
+    q.addEventListener("input",upd);upd();
+    $("#screen").replaceChildren(el("label",{},"Sök",q),
+      el("label",{},"Period",el("select",{id:"aper"},el("option",{},"Senaste året"),el("option",{},"Senaste 30 dagarna"),el("option",{},"Allt"))),
+      list,el("p",{class:"empty",style:"margin:0"},"Inget raderas. Stängda problem sparas och går att söka fram minst ett år bakåt."))},
+  meddelande(){bar("Meddelande till passagerare","Göteborg → Kiel 18:45",()=>go("avgang"));
+    const t=el("textarea",{id:"mtxt",maxlength:"200"},"Restaurangen stänger 21:00 ikväll.");
+    const c=el("small",{class:"empty"});const upd=()=>c.textContent=t.value.length+" / 200 tecken";t.addEventListener("input",upd);upd();
+    $("#screen").replaceChildren(el("label",{},"Meddelande",t),c,
       el("label",{},"Visas till",el("select",{id:"until"},el("option",{},"21:00"),el("option",{},"Ankomst"))),
-      el("button",{class:"btn",on:{click:()=>{if(!t.value.trim())return;state.messages.unshift({time:now(),text:t.value.trim()});toast("Meddelandet är skickat till avgången")}}},"Skicka"),
-      el("button",{class:"btn ghost",on:{click:()=>go("passagerare")}},"Se som passagerare"))},
-  passagerare(){bar("Din resa","Göteborg → Kiel 18:45",state.role==="skiftledare"?()=>go("meddelande"):null);const s=$("#screen");
-    s.replaceChildren(el("div",{class:"sec"},"Meddelanden från besättningen"),
+      el("button",{class:"btn",on:{click:()=>{if(!t.value.trim())return;state.messages.unshift({time:now(),text:t.value.trim()});toast("Meddelandet är publicerat på avgångens sida")}}},"Skicka"),
+      el("button",{class:"btn ghost",on:{click:()=>go("passagerare")}},"Se som passagerare"),
+      el("p",{class:"empty",style:"margin:0"},"Visas på en publik sida för avgången, utan inloggning."))},
+  passagerare(){bar("Din resa","Göteborg → Kiel 18:45",state.role==="skiftledare"?()=>go("meddelande"):null);
+    $("#screen").replaceChildren(el("div",{class:"sec"},"Meddelanden från besättningen"),
       ...state.messages.map(m=>el("div",{class:"msg"},el("small",{},m.time),el("p",{style:"margin:2px 0 0"},m.text))))}
 };
-function start(role){state.role=role;state.handed=false;state.acked=false;go(role==="rutt"?"monster":role==="passagerare"?"passagerare":"avgang")}
+function start(role){state.role=role;state.handed=false;state.acked=false;state.filter="alla";go(role==="rutt"?"monster":role==="passagerare"?"passagerare":"avgang")}
 function render(){views[state.view]();foot();const old=$(".toast");if(old)old.remove();if(state.toast)$("#phone").append(el("div",{class:"toast",role:"status"},state.toast))}
-document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{state.role=null;go("login");$("#roll")&&($("#roll").value=b.dataset.role==="passagerare"?"personal":b.dataset.role);if(b.dataset.role==="passagerare")start("passagerare")}));
+document.querySelectorAll(".role").forEach(b=>b.addEventListener("click",()=>{const r=b.dataset.role;state.role=null;go("login");if(r==="passagerare")start("passagerare");else $("#roll").value=r}));
+// Skärmdumpsläge: #shot-<vy>-<roll>
 const shot=/^#shot-(\w+)-(\w+)$/.exec(location.hash);
-if(shot&&views[shot[1]]){document.body.classList.add("shot");state.role=shot[2]==="none"?null:shot[2];state.view=shot[1];state.sel=1}
+if(shot&&views[shot[1]]){document.body.classList.add("shot");state.role=shot[2]==="none"?null:shot[2];state.view=shot[1];state.sel=1;state.from="avgang";if(shot[1]==="arkiv")state.q="hytt 7312"}
 render();
 </script>

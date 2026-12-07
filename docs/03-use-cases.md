@@ -1,14 +1,14 @@
 # 03 – Use cases
 
-Use cases för Serviceloggen. Det som bygger på antaganden är markerat med **(KF-n)**, vilket betyder att kundfråga n kan ändra det. Use cases uppdateras när kunden har svarat.
+Use cases för Serviceloggen, uppdaterade efter kundens svar i [02 – Kundfrågor](02-kundfragor.md). Hänvisningar som **(KF-n)** visar vilket svar ett flöde kommer från.
 
 ## Aktörer
 | Aktör | Beskrivning |
 |---|---|
-| Personal | Personal ombord och i hamn, t.ex. Ida, servicevärd. Loggar och uppdaterar problem. |
-| Skiftledare | Ansvarar för ett skift, t.ex. Anton. Kan göra allt som personalen kan, och dessutom lämna över och skicka meddelanden. |
-| Ruttansvarig | Följer upp problem över tid för en eller flera rutter. |
-| Passagerare | Läser meddelanden för sin avgång. Loggar inte in **(KF-8)**. |
+| Personal | Besättning ombord, t.ex. Ida, servicevärd, och hamnpersonal i terminalen. Var och en är kopplad till en arbetsplats: ett fartyg eller en terminal **(KF-3)**. Loggar och kommenterar problem. |
+| Skiftledare | Ansvarar för ett skift, t.ex. Anton. Kan göra allt som personalen kan, och dessutom stänga problem, lämna över skift och skicka meddelanden till passagerare **(KF-1)**. |
+| Ruttansvarig | Följer upp problem över tid för en eller flera rutter, t.ex. Sara. Läser men ändrar inget. |
+| Passagerare | Läser meddelanden för sin avgång på en publik sida, utan inloggning **(KF-8)**. |
 
 ## Use case-diagram
 ```mermaid
@@ -21,31 +21,36 @@ flowchart LR
   subgraph Serviceloggen
     UC0((UC-0 Logga in))
     UC1((UC-1 Logga problem))
-    UC2((UC-2 Uppdatera status<br/>på problem))
+    UC2((UC-2 Stänga problem))
     UC3((UC-3 Lämna över skift))
     UC4((UC-4 Kvittera överlämning))
     UC5((UC-5 Se återkommande<br/>problem))
     UC6((UC-6 Skicka meddelande<br/>till passagerare))
     UC7((UC-7 Läsa meddelanden))
+    UC8((UC-8 Söka i arkivet))
   end
 
   P --- UC0
   P --- UC1
-  P --- UC2
+  P --- UC8
   S --- UC0
   S --- UC1
   S --- UC2
   S --- UC3
   S --- UC4
   S --- UC6
+  S --- UC8
   R --- UC0
   R --- UC5
+  R --- UC8
   PA --- UC7
 
   UC1 -. include .-> UC0
+  UC2 -. include .-> UC0
   UC3 -. include .-> UC0
   UC5 -. include .-> UC0
   UC6 -. include .-> UC0
+  UC8 -. include .-> UC0
   UC6 -. extend .-> UC7
 ```
 Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 kräver inloggning.
@@ -54,56 +59,56 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 
 ## UC-0: Logga in
 - **Aktör:** Personal, Skiftledare, Ruttansvarig
-- **Förvillkor:** Användaren har ett konto med en roll.
+- **Förvillkor:** Användaren har ett eget konto med en roll och, för personal och skiftledare, en arbetsplats **(KF-2)**.
 - **Huvudflöde:**
-  1. Användaren öppnar Serviceloggen i sin telefon **(KF-2)**.
+  1. Användaren öppnar Serviceloggen i sin jobbtelefon.
   2. Användaren anger anställningsnummer och lösenord.
-  3. Systemet kontrollerar uppgifterna och användarens roll.
-  4. Systemet visar startvyn för rollen: Personal och Skiftledare ser sin avgång, Ruttansvarig ser mönstervyn.
+  3. Systemet kontrollerar uppgifterna, rollen och arbetsplatsen.
+  4. Systemet visar startvyn för rollen: Personal och Skiftledare ser de öppna problemen på sin arbetsplats, och Ruttansvarig ser mönstervyn.
 - **Alternativa flöden:**
-  - 3a. Användaren är redan inloggad på enheten: systemet hoppar direkt till steg 4.
+  - 3a. Användaren är redan inloggad i telefonen: systemet hoppar direkt till steg 4.
 - **Felflöden:**
   - 3b. Fel uppgifter: systemet visar "Fel anställningsnummer eller lösenord" utan att avslöja vilket av dem som var fel.
   - 3c. För många misslyckade försök: kontot låses tillfälligt.
-  - 3d. Ingen uppkoppling: systemet visar att inloggning kräver nätverk **(KF-10)**.
 
 ---
 
 ## UC-1: Logga problem
 - **Aktör:** Personal (även Skiftledare)
-- **Förvillkor:** Användaren är inloggad och kopplad till en pågående avgång.
+- **Förvillkor:** Användaren är inloggad och kopplad till en arbetsplats.
 - **Huvudflöde:**
   1. Användaren väljer "Logga problem".
-  2. Systemet fyller i avgången automatiskt.
-  3. Användaren väljer kategori, anger plats och skriver en beskrivning.
-  4. Användaren sparar.
-  5. Systemet sparar problemet med status "Ej åtgärdat", tid och vem som loggade.
-  6. Problemet syns i listan över öppna problem för avgången.
+  2. Systemet fyller i arbetsplatsen automatiskt. På ett fartyg fylls också den pågående avgången i.
+  3. Användaren väljer kategori. Systemet visar samtidigt en tydlig hänvisning: säkerhetsfrågor loggas inte här utan via säkerhetsrapporteringen **(KF-9)**.
+  4. Användaren anger plats, t.ex. "Hytt 7312", och skriver en kort beskrivning.
+  5. Användaren sparar.
+  6. Systemet sparar problemet med status "Öppen", tid och vem som loggade.
+  7. Problemet syns i listan över öppna problem på arbetsplatsen och följer med till nästa avgång tills det stängs.
 - **Alternativa flöden:**
-  - 3a. Samma plats och kategori har redan ett öppet problem: systemet föreslår att användaren lägger till en kommentar på det i stället för att skapa en dubblett.
-  - 5a. Samma problem har loggats tidigare på andra avgångar: problemet markeras som återkommande **(KF-6)**. Ett problem på en plats utanför avgången, t.ex. i terminalen, loggas på terminalen **(KF-3)**.
-  - 3b. Användaren bifogar en bild.
+  - 5a. Det finns redan ett *öppet* problem med samma kategori och plats: systemet visar det och föreslår att användaren lägger till en kommentar på det i stället. Användaren kan ändå spara ett nytt.
+  - 6a. Samma kategori och plats har loggats inom de senaste 30 dagarna: problemet markeras som **återkommande** och syns för ruttansvarig **(KF-6)**.
+  - 4a. Användaren lägger bara till en kommentar på ett befintligt problem i stället för att logga ett nytt.
 - **Felflöden:**
-  - 4a. Plats eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
-  - 4b. Problemet gäller säkerhet: systemet visar att det ska rapporteras via säkerhetsrutinen och inte här **(KF-9)**.
-  - 5b. Ingen uppkoppling: problemet sparas lokalt och skickas när nätverket är tillbaka **(KF-10)**.
+  - 5b. Kategori, plats eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
+  - 5c. Användaren försöker logga ett problem på en annan arbetsplats än sin egen: systemet nekar.
 
 ---
 
-## UC-2: Uppdatera status på problem
-- **Aktör:** Personal, Skiftledare
-- **Förvillkor:** Användaren är inloggad. Problemet finns och är inte stängt.
+## UC-2: Stänga problem
+- **Aktör:** Skiftledare **(KF-1)**
+- **Förvillkor:** Skiftledaren är inloggad. Problemet är öppet och finns på skiftledarens arbetsplats.
 - **Huvudflöde:**
-  1. Användaren öppnar ett problem.
+  1. Skiftledaren öppnar ett problem.
   2. Systemet visar beskrivning, status, historik och om problemet är återkommande.
-  3. Användaren skriver vad som gjordes och väljer "Åtgärdat".
-  4. Systemet sparar den nya statusen, kommentaren, tiden och vem som ändrade.
+  3. Skiftledaren skriver kort vad som gjordes **(KF-5)**.
+  4. Skiftledaren väljer "Åtgärdad".
+  5. Systemet sparar statusen, kommentaren, tiden och vem som stängde. Problemet arkiveras och försvinner från listan över öppna problem **(KF-4)**.
 - **Alternativa flöden:**
-  - 3a. Användaren väljer "Oklart" eller "Pågår" i stället. Då krävs ingen kommentar **(KF-5)**.
-  - 3b. Användaren lägger bara till en kommentar utan att ändra status.
+  - 4a. Problemet går inte att lösa med det som finns ombord, t.ex. en trasig dörr som kräver varvet: skiftledaren väljer "Kan inte åtgärdas ombord". Det arkiveras på samma sätt och syns för ruttansvarig.
 - **Felflöden:**
-  - 3c. "Åtgärdat" utan kommentar: systemet nekar och ber användaren beskriva vad som gjordes.
-  - 4a. Någon annan har ändrat problemet under tiden: systemet visar den senaste versionen och ber användaren försöka igen.
+  - 3a. Ingen kommentar: systemet nekar och ber skiftledaren skriva vad som gjordes.
+  - 1a. En person med rollen Personal försöker stänga ett problem: knappen finns inte, och API:t nekar med 403 om någon försöker ändå.
+  - 5a. Någon annan har ändrat problemet under tiden: systemet visar den senaste versionen och ber skiftledaren försöka igen.
 
 ---
 
@@ -112,16 +117,17 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 - **Förvillkor:** Skiftledaren är inloggad och har ett pågående skift.
 - **Huvudflöde:**
   1. Skiftledaren väljer "Överlämning".
-  2. Systemet listar alla öppna problem för avgången eller avgångarna under skiftet.
+  2. Systemet listar alla öppna problem på arbetsplatsen, återkommande först.
   3. Skiftledaren skriver en kommentar till nästa skift.
   4. Skiftledaren väljer "Lämna över".
   5. Systemet sparar överlämningen och meddelar nästa skiftledare.
 - **Alternativa flöden:**
   - 2a. Inga öppna problem: systemet visar det, och överlämningen kan göras med bara en kommentar.
-  - 3a. Skiftledaren väljer bort problem som inte ska följa med, t.ex. ett problem som löses innan skiftet slutar.
 - **Felflöden:**
-  - 5a. Ingen nästa skiftledare är utsedd: överlämningen sparas och visas för den som loggar in som skiftledare härnäst.
-  - 5b. Ingen uppkoppling: överlämningen sparas lokalt och skickas när nätverket är tillbaka **(KF-10)**.
+  - 5a. Ingen nästa skiftledare är utsedd: överlämningen sparas och visas för den som loggar in som skiftledare på arbetsplatsen härnäst.
+  - 4a. Skiftledaren försöker lämna över ett skift som inte är hens eget: systemet nekar.
+
+Alla öppna problem följer alltid med. Skiftledaren kan inte välja bort något, eftersom det viktigaste för kunden är att inget försvinner vid skiftbytet **(KF-7)**.
 
 ---
 
@@ -136,7 +142,7 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 - **Alternativa flöden:**
   - 2a. Skiftledaren har frågor om ett problem och lägger till en kommentar på det innan kvitteringen.
 - **Felflöden:**
-  - 3a. Överlämningen är inte kvitterad efter en viss tid: systemet påminner skiftledaren.
+  - 3a. Överlämningen är inte kvitterad efter 30 minuter: systemet påminner skiftledaren.
 
 ---
 
@@ -146,10 +152,10 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 - **Huvudflöde:**
   1. Den ruttansvariga öppnar mönstervyn.
   2. Den ruttansvariga väljer rutt och period, t.ex. senaste 30 dagarna.
-  3. Systemet visar antal problem per kategori och en lista över de mest återkommande problemen.
+  3. Systemet visar antal problem per kategori och en lista över de mest återkommande problemen **(KF-6)**.
   4. Den ruttansvariga öppnar ett problem för att se historiken och vilka åtgärder som har gjorts.
 - **Alternativa flöden:**
-  - 2a. Den ruttansvariga filtrerar på fartyg eller kategori.
+  - 2a. Den ruttansvariga filtrerar på en arbetsplats, t.ex. ett visst fartyg eller en terminal.
 - **Felflöden:**
   - 3a. Inga problem under perioden: systemet visar ett tomt läge och föreslår en längre period.
   - 2b. Den ruttansvariga försöker se en rutt som hen inte ansvarar för: systemet nekar.
@@ -158,29 +164,46 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 
 ## UC-6: Skicka meddelande till passagerare
 - **Aktör:** Skiftledare **(KF-1)**
-- **Förvillkor:** Skiftledaren är inloggad och det finns en pågående eller kommande avgång.
+- **Förvillkor:** Skiftledaren är inloggad och arbetar på ett fartyg med en pågående eller kommande avgång.
 - **Huvudflöde:**
   1. Skiftledaren väljer "Meddelande".
   2. Systemet fyller i avgången automatiskt.
-  3. Skiftledaren skriver ett kort meddelande och väljer hur länge det ska visas.
+  3. Skiftledaren skriver ett kort meddelande, högst 200 tecken, och väljer hur länge det ska visas **(KF-8)**.
   4. Skiftledaren förhandsgranskar och skickar.
-  5. Systemet publicerar meddelandet för passagerarna på avgången.
+  5. Systemet publicerar meddelandet på avgångens publika sida.
 - **Alternativa flöden:**
-  - 4a. Skiftledaren tar bort eller ändrar ett publicerat meddelande, t.ex. om restaurangen ändå håller öppet.
+  - 4a. Skiftledaren tar bort ett publicerat meddelande, t.ex. om restaurangen ändå håller öppet.
 - **Felflöden:**
-  - 3a. Meddelandet är tomt eller för långt: systemet sparar inte och visar varför.
-  - 3b. Meddelandet innehåller något som inte hör hemma i ett passagerarmeddelande, t.ex. personuppgifter: systemet varnar.
+  - 3a. Meddelandet är tomt eller längre än 200 tecken: systemet sparar inte och visar varför.
+  - 1a. En person med rollen Personal försöker skicka ett meddelande: systemet nekar.
   - 5a. Publiceringen misslyckas: systemet visar det och låter skiftledaren försöka igen.
 
 ---
 
 ## UC-7: Läsa meddelanden
 - **Aktör:** Passagerare
-- **Förvillkor:** Passageraren reser med en avgång som har meddelanden **(KF-8)**.
+- **Förvillkor:** Passageraren har länken till avgångens publika sida, t.ex. via en QR-kod ombord **(KF-8)**.
 - **Huvudflöde:**
-  1. Passageraren öppnar meddelandesidan för sin resa.
+  1. Passageraren öppnar sidan för sin avgång.
   2. Systemet visar aktiva meddelanden för avgången, nyast först.
 - **Alternativa flöden:**
   - 2a. Inga aktiva meddelanden: systemet visar att det inte finns något nytt.
 - **Felflöden:**
+  - 1a. Koden till avgången finns inte: systemet visar "Avgången hittades inte" utan att avslöja något annat.
   - 2b. Meddelandet har gått ut: det visas inte längre.
+
+---
+
+## UC-8: Söka i arkivet
+- **Aktör:** Personal, Skiftledare, Ruttansvarig
+- **Förvillkor:** Användaren är inloggad.
+- **Huvudflöde:**
+  1. Användaren öppnar "Arkiv".
+  2. Användaren söker på t.ex. plats eller kategori och väljer en period, högst ett år bakåt som standard **(KF-4)**.
+  3. Systemet visar stängda problem på användarens arbetsplats, eller på rutten för ruttansvarig.
+  4. Användaren öppnar ett problem och ser vad som gjordes förra gången.
+- **Alternativa flöden:**
+  - 2a. Användaren kommer till arkivet från ett återkommande problem: sökningen är redan ifylld med samma kategori och plats.
+- **Felflöden:**
+  - 3a. Inga träffar: systemet visar det och föreslår en bredare sökning.
+  - 3b. Användaren försöker söka på en annan arbetsplats än sin egen: systemet nekar.

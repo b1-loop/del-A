@@ -1,15 +1,18 @@
 # 06 – Teknisk plan
 
-Utkast. Det som bygger på antaganden är markerat med **(KF-n)**, vilket betyder att kundfråga n kan ändra det.
+Planen bygger på kundens svar i [02 – Kundfrågor](02-kundfragor.md). Hänvisningar som **(KF-n)** visar vilket svar ett beslut kommer från.
 
 ## Domänmodell / ER-diagram
 ```mermaid
 erDiagram
+  ROUTE ||--o{ WORKPLACE : "har"
   ROUTE ||--o{ DEPARTURE : har
-  SHIP ||--o{ DEPARTURE : kör
-  DEPARTURE ||--o{ ISSUE : "loggas på"
+  WORKPLACE ||--o{ DEPARTURE : "fartyget kör"
+  WORKPLACE ||--o{ ISSUE : "problemet finns på"
+  WORKPLACE ||--o{ SHIFT : "bemannas av"
+  WORKPLACE ||--o{ USER : "arbetsplats för"
+  DEPARTURE |o--o{ ISSUE : "upptäcktes på"
   DEPARTURE ||--o{ PASSENGER_MESSAGE : "visas för"
-  DEPARTURE ||--o{ SHIFT : "bemannas av"
   USER ||--o{ ISSUE : loggar
   USER ||--o{ ISSUE_EVENT : gör
   ISSUE ||--o{ ISSUE_EVENT : historik
@@ -25,54 +28,59 @@ erDiagram
     string employeeNumber UK
     string name
     string role "Personal | Skiftledare | Ruttansvarig | Admin"
+    int workplaceId FK "null för Ruttansvarig och Admin"
     string passwordHash
   }
   ROUTE {
     int id PK
     string name "t.ex. Göteborg–Kiel"
   }
-  SHIP {
+  WORKPLACE {
     int id PK
-    string name
+    int routeId FK
+    string type "Fartyg | Terminal"
+    string name "t.ex. M/S Nordvåg, Terminal Göteborg"
   }
   DEPARTURE {
     int id PK
     int routeId FK
-    int shipId FK
+    int shipId FK "WORKPLACE av typen Fartyg"
     string publicCode UK "kort kod för passagerarsidan"
     datetime departsAt
     datetime arrivesAt
   }
   SHIFT {
     int id PK
-    int departureId FK
+    int workplaceId FK
     int shiftLeaderId FK
     datetime startsAt
     datetime endsAt
   }
   CATEGORY {
     int id PK
-    string name "Hytt, Butik, Skyltning ..."
+    string name "Hytt, Butik, Skyltning ... aldrig Säkerhet"
   }
   ISSUE {
     int id PK
-    int departureId FK
+    int workplaceId FK "fartyget eller terminalen"
+    int departureId FK "null för terminalen"
     int categoryId FK
     int createdById FK
-    string location "t.ex. Hytt 7214"
+    string location "fritext, t.ex. Hytt 7312"
     string description
-    string status "EjAtgardat | Pagar | Oklart | Atgardat"
-    string recurrenceKey "kategori + plats, för att hitta återkommande"
+    string status "Oppen | Atgardad | KanInteAtgardasOmbord"
+    string recurrenceKey "arbetsplats + kategori + plats"
+    bool isRecurring
+    int closedById FK "null tills stängt"
+    datetime closedAt "stängt = arkiverat"
     datetime createdAt
-    datetime updatedAt
     int version "för samtidiga ändringar"
   }
   ISSUE_EVENT {
     int id PK
     int issueId FK
     int userId FK
-    string type "Skapad | Status | Kommentar"
-    string fromStatus
+    string type "Skapad | Kommentar | Stangd"
     string toStatus
     string comment
     datetime at
@@ -91,7 +99,7 @@ erDiagram
     int id PK
     int departureId FK
     int createdById FK
-    string text "max 160 tecken"
+    string text "max 200 tecken"
     datetime visibleUntil
     datetime createdAt
     bool removed
@@ -99,81 +107,94 @@ erDiagram
 ```
 
 **Designval**
-- **Historik med `ISSUE_EVENT`:** varje ändring sparas som en händelse. Då går det att se vem som gjorde vad och när, och inget skrivs över.
-- **Återkommande problem med `recurrenceKey`:** kategori och plats ihop, t.ex. `hytt:7214`. Det är enkelt att räkna på över tid. Vad som räknas som samma problem bestäms av kundfråga 6. Förslag på åtgärder kan sedan byggas på tidigare `ISSUE_EVENT` med samma nyckel.
-- **Samtidiga ändringar med `version`:** om två personer ändrar samma problem samtidigt nekas den andra ändringen, och användaren får se den senaste versionen (UC-2, felflöde 4a).
+- **`WORKPLACE` för både fartyg och terminal:** problem i terminalen loggas på terminalen och inte på en avgång **(KF-3)**. Med en gemensam tabell kan problem, skift och användare kopplas till en arbetsplats på samma sätt, och behörigheten blir en enkel regel: man ser problemen på sin egen arbetsplats. Ett problem på ett fartyg sparar också avgången där det upptäcktes, men det hör till fartyget och följer med till nästa avgång tills det stängs.
+- **Tre statusar:** Öppen, Åtgärdad och Kan inte åtgärdas ombord **(KF-5)**. Bara skiftledaren stänger ett problem, och kommentaren om vad som gjordes är obligatorisk **(KF-1, KF-5)**.
+- **Stängt betyder arkiverat:** inget raderas. Ett stängt problem försvinner från listan över öppna problem men finns kvar och går att söka fram i minst ett år **(KF-4)**. Därför finns ingen DELETE-endpoint för problem.
+- **Återkommande med `recurrenceKey`:** arbetsplats, kategori och plats ihop, t.ex. `nordvag:hytt:7312`. Platsen normaliseras: gemener och utan extra mellanslag. När ett nytt problem loggas och samma nyckel finns inom 30 dagar sätts `isRecurring` **(KF-6)**.
+- **Dubblettvarning:** om det redan finns ett *öppet* problem med samma nyckel föreslår appen en kommentar på det i stället för ett nytt problem. Det är en annan regel än "återkommande", som gäller problem som redan har stängts.
+- **Historik med `ISSUE_EVENT`:** varje ändring sparas som en händelse, så att det syns vem som gjorde vad och när.
+- **Samtidiga ändringar med `version`:** om två personer ändrar samma problem samtidigt nekas den andra ändringen (409), och användaren får se den senaste versionen.
+- **Ingen kategori för säkerhet:** säkerhet loggas inte här **(KF-9)**. Kategorierna seedas utan "Säkerhet", och appen visar en hänvisning till säkerhetsrapporteringen vid kategorivalet.
 
 ## Arkitekturskiss
 ```mermaid
 flowchart LR
   subgraph Klient
-    PWA["React-app (PWA)<br/>personal, mobil"]
+    WEB["React-app<br/>personal, mobil"]
     PAX["Meddelandesida<br/>passagerare, publik"]
   end
   subgraph Server
     API["ASP.NET Core Web API<br/>JWT, rollbaserad behörighet"]
     DB[("SQL Server<br/>EF Core")]
   end
-  CACHE["Lokal kö i webbläsaren<br/>(IndexedDB)"]
 
-  PWA <-- HTTPS / JSON --> API
+  WEB <-- HTTPS / JSON --> API
   PAX -- "GET, endast läsning" --> API
-  PWA <--> CACHE
   API <--> DB
 ```
 
 | Del | Val | Varför |
 |---|---|---|
-| Frontend | React + TypeScript, byggd som PWA | Fungerar i personalens egna telefoner utan appbutik **(KF-2)**. En PWA kan spara loggade problem lokalt när det inte finns uppkoppling **(KF-10)**. |
-| Backend | ASP.NET Core Web API (.NET) | Samma stack som företaget använder. Det finns ett inbyggt stöd för roller och JWT. |
-| Databas | SQL Server med Entity Framework Core | Relationsdata, som avgång, problem och historik, passar bra i en relationsdatabas. |
-| Inloggning | Anställningsnummer och lösenord, sedan JWT med roll | Enkelt i Del B. I verkligheten skulle företagets befintliga inloggning användas. |
-| Passagerarvy | Publik sida per avgång, endast läsning | Ingen inloggning behövs om passagerare bara läser **(KF-8)**. |
+| Frontend | React + TypeScript, mobilanpassad webbapp | All personal har en egen jobbtelefon, och att logga ett problem måste fungera i mobilen **(KF-2)**. En webbapp kräver ingen appbutik. |
+| Uppkoppling | Ingen offline-funktion i första versionen | Kunden säger att vi kan utgå från uppkoppling **(KF-10)**. Det håller nere komplexiteten. Offline kan bli en senare version. |
+| Backend | ASP.NET Core Web API (.NET) | Samma stack som företaget använder. Det finns inbyggt stöd för roller och JWT. |
+| Databas | SQL Server med Entity Framework Core | Arbetsplats, problem och historik är relationsdata. |
+| Inloggning | Anställningsnummer och lösenord, sedan JWT med roll och arbetsplats | Varje person har en egen inloggning **(KF-2)**. I verkligheten skulle företagets befintliga inloggning användas. |
+| Passagerarvy | Publik sida per avgång, endast läsning | Ingen inloggning och ingen koppling till Mina Resor **(KF-8)**. |
+| Seed-data | Rutt, arbetsplatser, avgångar, kategorier och testanvändare | Admin lägger in avgångar. Ingen koppling till bokningssystemet. |
 
 ## API-endpoints
+Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JWT. "Egen arbetsplats" kontrolleras i API:t mot användarens `workplaceId`, inte bara i appen.
+
 | Metod | Endpoint | Beskrivning | Roller |
 |---|---|---|---|
-| POST | `/api/auth/login` | Logga in, returnerar JWT | Alla anställda |
-| GET | `/api/departures/current` | Mina pågående avgångar | Personal, Skiftledare |
-| GET | `/api/departures/{id}/issues?status=` | Problem på en avgång | Personal, Skiftledare, Ruttansvarig (egen rutt) |
-| POST | `/api/departures/{id}/issues` | Logga nytt problem | Personal, Skiftledare |
-| GET | `/api/issues/{id}` | Ett problem med historik | Personal, Skiftledare, Ruttansvarig |
-| PATCH | `/api/issues/{id}/status` | Ändra status, med krav på kommentar vid "Åtgärdat" | Personal, Skiftledare |
-| POST | `/api/issues/{id}/comments` | Lägg till kommentar | Personal, Skiftledare |
-| POST | `/api/shifts/{id}/handover` | Lämna över skift | Skiftledare |
+| POST | `/api/auth/login` | Logga in, returnerar JWT med roll och arbetsplats | Alla anställda |
+| GET | `/api/me/workplace` | Min arbetsplats och dess pågående avgång, om det är ett fartyg | Personal, Skiftledare |
+| GET | `/api/workplaces/{id}/issues?status=Oppen` | Öppna problem på en arbetsplats, återkommande och äldst först | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
+| POST | `/api/workplaces/{id}/issues` | Logga nytt problem. Svarar med en dubblettvarning om samma problem redan är öppet | Personal, Skiftledare (egen arbetsplats) |
+| GET | `/api/issues/{id}` | Ett problem med historik | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
+| POST | `/api/issues/{id}/comments` | Lägg till en kommentar | Personal, Skiftledare (egen arbetsplats) |
+| POST | `/api/issues/{id}/close` | Stäng som Åtgärdad eller Kan inte åtgärdas ombord, kommentar krävs | Skiftledare (egen arbetsplats) |
+| GET | `/api/issues/search?q=&workplaceId=&from=&to=` | Sök bland stängda problem, minst ett år bakåt | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
+| POST | `/api/shifts/{id}/handover` | Lämna över skift | Skiftledare (eget skift) |
 | GET | `/api/handovers/pending` | Överlämningar som väntar på mig | Skiftledare |
-| POST | `/api/handovers/{id}/acknowledge` | Kvittera överlämning | Skiftledare |
-| GET | `/api/routes/{id}/patterns?from=&to=` | Antal per kategori och de mest återkommande problemen | Ruttansvarig |
-| POST | `/api/departures/{id}/messages` | Skicka passagerarmeddelande | Skiftledare |
-| DELETE | `/api/messages/{id}` | Ta bort ett meddelande | Skiftledare |
+| POST | `/api/handovers/{id}/acknowledge` | Kvittera överlämning | Skiftledare (mottagare) |
+| GET | `/api/routes/{id}/patterns?from=&to=&workplaceId=` | Antal per kategori och de mest återkommande problemen | Ruttansvarig (egen rutt) |
+| POST | `/api/departures/{id}/messages` | Skicka passagerarmeddelande, max 200 tecken | Skiftledare (eget fartyg) |
+| DELETE | `/api/messages/{id}` | Ta bort ett meddelande | Skiftledare (eget fartyg) |
 | GET | `/api/public/departures/{publicCode}/messages` | Aktiva meddelanden, publik | Alla, utan inloggning |
 | GET | `/api/categories` | Lista kategorier | Alla anställda |
+| POST | `/api/admin/departures` | Lägg in avgångar | Admin |
+
+**Svarskoder:** `401` utan giltig inloggning, `403` vid fel roll eller fel arbetsplats, `400` vid valideringsfel (t.ex. stängning utan kommentar eller ett meddelande över 200 tecken), `409` vid en samtidig ändring.
 
 ## Behörighetsmatris
-**Ja** betyder tillåtet, **Egen** betyder bara för egen avgång, eget skift eller egen rutt, och **–** betyder nekat. Matrisen bygger på antaganden tills kunden har svarat på kundfråga 1. Om problem i terminalen loggas utan avgång (kundfråga 3) behöver ISSUE kunna kopplas till en terminal i stället.
+**Ja** betyder tillåtet, **Egen** betyder bara för egen arbetsplats, eget skift eller egen rutt, och **–** betyder nekat.
 
-| Åtgärd / data | Personal | Skiftledare | Ruttansvarig | Passagerare |
-|---|---|---|---|---|
-| Se problem på avgång | Egen | Egen | Egen rutt | – |
-| Logga problem | Egen | Egen | – | – |
-| Ändra status / kommentera | Egen | Egen | – | – |
-| Se vem som loggade | Ja | Ja | Ja | – |
-| Lämna över skift | – | Eget skift | – | – |
-| Kvittera överlämning | – | Ja, till sig själv | – | – |
-| Se återkommande problem | – | Egen rutt | Egen rutt | – |
-| Skicka / ta bort passagerarmeddelande | – **(KF-1)** | Egen avgång | – | – |
-| Läsa passagerarmeddelanden | Ja | Ja | Ja | Egen avgång |
-| Radera problem | – | – | – | – |
+| Åtgärd / data | Personal | Skiftledare | Ruttansvarig | Admin | Passagerare |
+|---|---|---|---|---|---|
+| Se öppna problem | Egen arbetsplats | Egen arbetsplats | Egen rutt | – | – |
+| Logga problem | Egen arbetsplats | Egen arbetsplats | – | – | – |
+| Kommentera problem | Egen arbetsplats | Egen arbetsplats | – | – | – |
+| Stänga problem (Åtgärdad / Kan inte åtgärdas ombord) | – **(KF-1)** | Egen arbetsplats | – | – | – |
+| Söka i arkivet | Egen arbetsplats | Egen arbetsplats | Egen rutt | – | – |
+| Radera problem | – | – | – | – | – |
+| Lämna över skift | – | Eget skift | – | – | – |
+| Kvittera överlämning | – | Ja, till sig själv | – | – | – |
+| Se återkommande problem och mönster | – | – | Egen rutt | – | – |
+| Skicka / ta bort passagerarmeddelande | – **(KF-1)** | Eget fartyg | – | – | – |
+| Läsa passagerarmeddelanden | Ja | Ja | Ja | – | Egen avgång |
+| Lägga in avgångar och användare | – | – | – | Ja | – |
 
 **Data per roll**
-- **Personal:** problem, historik och meddelanden för de avgångar de jobbar på.
-- **Skiftledare:** samma som personalen, plus överlämningar för sina skift.
-- **Ruttansvarig:** alla problem och mönster för sina rutter, men bara att läsa.
+- **Personal:** problem, historik och arkiv för sin egen arbetsplats. Besättningen ser sitt fartyg och hamnpersonalen sin terminal **(KF-3)**.
+- **Skiftledare:** samma som personalen, plus stängning, överlämningar för sina skift och meddelanden för sitt fartyg.
+- **Ruttansvarig:** alla problem, arkivet och mönster för sina rutter, men bara att läsa.
+- **Admin:** avgångar och användare, men inga problem. Admin behövs för seed-data och är ingen persona.
 - **Passagerare:** bara aktiva meddelanden för sin avgång. Inga problem och inga namn på personal.
-- **Ingen kan radera ett problem.** Problem stängs med status, så att historiken finns kvar.
 
 ## Mätvärden
 | # | Mätvärde | Varför det visar att lösningen hjälper | Hur det mäts |
 |---|---|---|---|
-| 1 | **Andel återkommande problem per rutt och månad** | Robins största problem är att samma fel kommer tillbaka resa efter resa. Om andelen sjunker åtgärdas problemen på riktigt. | Antal problem med en `recurrenceKey` som har förekommit tidigare, delat med alla problem, per månad. Mål: minska jämfört med de första fyra veckorna. |
-| 2 | **Andel överlämningar som kvitteras inom 30 minuter** | Visar att informationen faktiskt når nästa skift i stället för att försvinna. | `acknowledgedAt − handedOverAt` per `HANDOVER`. Mål: minst 90 %. |
+| 1 | **Andel återkommande problem per rutt och månad** | Robins största problem är att samma fel kommer tillbaka resa efter resa. Om andelen sjunker åtgärdas problemen på riktigt. | Antal problem med `isRecurring = true`, delat med alla problem, per månad. Mål: minska jämfört med de första fyra veckorna. |
+| 2 | **Andel överlämningar som kvitteras inom 30 minuter** | Visar att informationen faktiskt når nästa skift i stället för att försvinna, vilket kunden prioriterar högst **(KF-7)**. | `acknowledgedAt − handedOverAt` per `HANDOVER`. Mål: minst 90 %. |
