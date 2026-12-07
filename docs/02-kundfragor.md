@@ -32,9 +32,28 @@ Kundens svar i tråden (S1–S10, se tabellen längre ner) följer inte numrerin
 | S9 | Ungefär 5–15 per avgång. Hytter och skyltar kommer tillbaka oftast. | Listan behöver ingen sidindelning. Kategorierna Hytt och Skyltning är viktigast. |
 | S10 | Att inget olöst problem försvinner vid skiftbytet, och att samma hytt inte anmäls tio gånger utan att någon gör något. | Ger prioriteringen: överlämning och dubblettvarning är Must. |
 
-## Följdfrågor till fredagens frågestund
-1. Har personalen egna telefoner, eller delar de enheter?
-2. Måste systemet fungera utan uppkoppling ute till sjöss?
-3. Vem får skicka meddelanden till passagerarna, och var ska passagerarna se dem?
-4. Hur loggas problem i terminalen, som inte hör till något fartyg?
-5. Vad ska hända om någon loggar en säkerhetsfråga?
+## Följdfrågor till kunden
+Flera av mina frågor blev bara delvis eller inte alls besvarade, eftersom svaren i tråden inte följde min numrering. Därför följde jag upp med den här kommentaren i tråden och på fredagens frågestund.
+
+> Hej Nemanja!
+>
+> Tack för svaren, de hjälper mycket. Jag ser dock att svaren i tråden inte följer numreringen i mina frågor, så några av dem blev bara delvis eller inte alls besvarade. Här är det som fortfarande är oklart för mig:
+>
+> 1. **Telefoner (min fråga 2, obesvarad):** Har personalen egna telefoner som de får använda i jobbet, eller delar de enheter? Det avgör om varje person har sin egen inloggning och hur appen ska byggas.
+> 2. **Uppkoppling (min fråga 10, obesvarad):** Måste systemet fungera utan uppkoppling ute till sjöss? Om ja behöver loggade problem sparas i telefonen och skickas senare.
+> 3. **Meddelanden till passagerare (min fråga 1 och 8, delvis besvarade):** Ni svarade att ett meddelande hör till en avgång, men inte vem som får skicka det eller var passagerarna ser det. Är det bara skiftledaren? Och ska det synas t.ex. i Mina Resor eller på en skärm ombord?
+> 4. **Problem i terminalen (min fråga 3, delvis besvarad):** Ni svarade att olösta problem följer fartyget. Hur ska problem loggas som inte hör till något fartyg, t.ex. en skylt i terminalen?
+> 5. **Säkerhetsfrågor (min fråga 9, oklart besvarad):** Jag tolkar svaret "Personalen frågar skiftledaren" som att det gäller när någon är osäker på om något är en säkerhetsfråga. Stämmer det? Ska systemet också varna eller hänvisa till säkerhetsrutinen?
+>
+> Tack!
+
+**Prioritering om tiden inte räcker:** 3, 2 och 4 först, eftersom de påverkar behörighet, arkitektur och datamodell mest. 1 och 5 kan bli antaganden.
+
+### Svar på följdfrågorna
+| # | Svar | Vad det ändrade |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
