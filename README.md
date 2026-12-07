@@ -1,4 +1,4 @@
-# Serviceloggen – logg för serviceproblem per avgång
+# Serviceloggen – logg för serviceproblem ombord och i hamn
 
 > **Fiktivt case** inspirerat av Stena Line och byggt på offentlig information. Företaget har inte beställt något, och caset påstår inte att de har just det här problemet. Alla personer och all data är påhittade. Ingen logotyp används, och inga av företagets riktiga system har testats.
 
