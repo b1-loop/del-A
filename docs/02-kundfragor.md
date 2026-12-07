@@ -2,7 +2,9 @@
 
 Frågor ställda till kunden (Nemanja) på Learnpoint. Svaren kom i samma tråd.
 
-Kundens svar i tråden (S1–S10, se tabellen längre ner) följer inte numreringen i mina frågor. Därför har jag kopplat varje svar till den fråga det besvarar. Det som inte besvarades är markerat och blir ett antagande eller en följdfråga till fredagens frågestund.
+> **Rättelse:** Svaren S1–S10 nedan skrev kunden till andra i klassen (Klas och Pauline), inte till mig. Kundens svar på mina frågor är ett eget inlägg som följer min numrering 1–10. Det läggs in här och tabellen "Mina frågor" görs om efter det. S1–S10 får stå kvar som bakgrund, eftersom de beskriver samma case.
+
+Först kopplade jag svaren S1–S10 (se tabellen längre ner) till mina frågor, eftersom jag trodde att de var svaren till mig. Det som inte besvarades är markerat och blir ett antagande eller en följdfråga.
 
 ## Mina frågor
 | # | Fråga | Kundens svar | Vad det ändrade i lösningen |
@@ -52,8 +54,8 @@ Flera av mina frågor blev bara delvis eller inte alls besvarade, eftersom svare
 ### Svar på följdfrågorna
 | # | Svar | Vad det ändrade |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 4 | | |
-| 5 | | |
+| 1 | **Telefoner (fråga 2):** All personal har en egen jobbtelefon och sin egen inloggning. | Antagandet bekräftas: mobilanpassad webbapp och en inloggning per person. Varje ändring kan kopplas till en person. |
+| 2 | **Uppkoppling (fråga 10):** Behövs inte i första versionen. Vi får utgå från att det finns uppkoppling. | Offline-stödet (IndexedDB) stryks ur första versionen och felflödena för "ingen uppkoppling" tas bort. Det blir **Won't** för nu. |
+| 3 | **Passagerarmeddelanden (fråga 1 och 8):** Bara skiftledaren skickar dem. De visas på en publik sida för avgången utan inloggning, max 200 tecken, och inte i Mina Resor. | Antagandet bekräftas: bara skiftledaren skickar och passagerare loggar inte in. Maxlängden ändras från 160 till **200 tecken**. |
+| 4 | **Terminalen (fråga 3):** Problem som inte hör till ett fartyg loggas på terminalen. Hamnpersonalen ser sin terminal och besättningen sitt fartyg. | Ett problem kopplas antingen till ett **fartyg** eller till en **terminal**. Ny behörighetsregel: man ser bara problemen för sin egen arbetsplats. Kräver en ny tabell TERMINAL. |
+| 5 | **Säkerhet (fråga 9):** Den som är osäker frågar skiftledaren. Det finns ingen kategori "säkerhet", och appen visar en tydlig hänvisning till säkerhetsrapporteringen när man väljer kategori. | Ingen kategori för säkerhet. Hänvisningen till säkerhetsrapporteringen visas vid kategorivalet, inte som ett felflöde efter att man sparat. |

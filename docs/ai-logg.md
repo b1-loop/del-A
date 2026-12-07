@@ -18,3 +18,4 @@
 | 2026-11-30 | Claude Code: granskade kundfrågorna kritiskt (överlapp, ledande frågor, saknade ämnen) och föreslog ändringar | Jag valde att ta med alla ändringar: fråga 1, 3, 5, 6, 7 och 8 skrevs om, och hänvisningarna i övriga dokument uppdaterades |
 | 2026-12-07 | Claude Code: kopplade kundens svar (S1–S10) till mina frågor, eftersom numreringen inte stämde, och föreslog vad varje svar ändrar och vilka följdfrågor som behövs | Kontrollera kopplingen, särskilt tolkningen av S8 som svar på fråga 9, och MoSCoW-förslaget i fråga 7 |
 | 2026-12-07 | Claude Code: skrev ett förslag till uppföljande kommentar till kunden om obesvarade frågor | |
+| 2026-12-07 | Claude Code: förde in kundens svar på följdfrågorna och vad de ändrar, och lade till en rättelse om att S1–S10 var svar till andra i klassen | Kunden påpekade att svaren jag citerade var till Klas och Pauline. Mitt eget svarsinlägg ska in och tabellen göras om |
