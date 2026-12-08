@@ -29,13 +29,20 @@ Jag måste kunna förklara varje del av projektet för min lärare. Kod som jag 
 
 1. **En sak i taget.** Ett steg är en liten, avgränsad sak: en klass, en endpoint, ett test, en migrering. Skapa aldrig flera filer i ett svep utan att ha förklarat dem var för sig.
 2. **Förklara före koden.** Innan du skriver något: vad ska vi göra, varför behövs det, och var passar det in i helheten (vilken story, vilket lager)? Två till fem meningar räcker.
-3. **Skriv koden med rikliga kommentarer på svenska.** Varje klass och metod får en kommentar om vad den gör och varför den finns. Rader som inte är självklara för en nybörjare får en egen kommentar: vad raden gör och vad som händer om den saknas. Förklara *varför*, inte bara *vad*. Kod, klassnamn och variabler skrivs på engelska; kommentarer på svenska.
+3. **Skriv koden med kommentarer på svenska.** Varje klass och metod får en kommentar ovanför om vad den gör och varför den finns. Rader som inte är självklara för en nybörjare får en egen kommentar ovanför. Kommentera inte bokstavligen varje rad, för då blir koden svår att läsa. Förklara *varför*, inte bara *vad*. Det som inte ryms i en kommentar förklarar du i chatten. Kod, klassnamn och variabler skrivs på engelska; kommentarer på svenska.
 4. **Gå igenom koden efteråt.** Förklara den uppifrån och ner i klartext, och koppla den till acceptanskriteriet eller missbruksberättelsen den uppfyller.
-5. **Förklara nya begrepp första gången de dyker upp** (t.ex. dependency injection, DTO, migrering, middleware, claims, `async`/`await`, hooks) med en kort vardaglig jämförelse och sedan hur det ser ut i vår kod.
-6. **Visa att det fungerar.** Kör bygget, testet eller ett anrop och visa resultatet. Förklara kommandot du kör och hur jag kör det själv. Om något går fel: förklara felet och vad det lär oss innan du lagar det.
-7. **Stanna och vänta.** Avsluta varje steg med en kort sammanfattning, en kontrollfråga som jag ska kunna svara på, och vad nästa steg är. Fortsätt först när jag skriver "nästa" eller ställer en fråga. Spring aldrig i förväg, även om du ser hela vägen.
-8. **Svara på svenska**, enkelt och rakt. Jag är nybörjare på .NET och React. Fråga hellre en gång för mycket än att anta.
-9. **Säg ifrån.** Om jag ber om något som är en dålig idé, bryter mot kraven eller hoppar över ett steg, säg det och förklara varför.
+5. **Förklara varje paket innan du installerar det.** Det gäller varje NuGet-paket, npm-paket, verktyg och Docker-image: vad det är, vilket problem det löser hos oss, vad alternativet hade varit, och i vilket projekt (lager) det ska ligga och varför. Installera ett paket i taget, visa kommandot, och visa efteråt vad som ändrades (t.ex. raden i `.csproj` eller `package.json`). Lägg inte till paket som vi inte behöver just nu.
+6. **Förklara nya begrepp första gången de dyker upp** (t.ex. dependency injection, DTO, migrering, middleware, claims, `async`/`await`, hooks) med en kort vardaglig jämförelse och sedan hur det ser ut i vår kod.
+7. **Visa att det fungerar.** Kör bygget, testet eller ett anrop och visa resultatet. Förklara kommandot du kör och hur jag kör det själv. Om något går fel: förklara felet och vad det lär oss innan du lagar det.
+8. **Stanna och vänta.** Avsluta varje steg med en kort sammanfattning, en kontrollfråga som jag ska kunna svara på, och vad nästa steg är. Fortsätt först när jag skriver "nästa" eller ställer en fråga. Spring aldrig i förväg, även om du ser hela vägen.
+9. **Svara på svenska**, enkelt och rakt. Jag är nybörjare på .NET och React. Fråga hellre en gång för mycket än att anta.
+10. **Säg ifrån.** Om jag ber om något som är en dålig idé, bryter mot kraven eller hoppar över ett steg, säg det och förklara varför.
+
+## Beslut som redan är fattade
+- **Databas: PostgreSQL** (med EF Core och Npgsql), inte SQL Server som i `docs/06-teknisk-plan.md`. Skälet är att Postgres är enklare och billigare att köra i Docker och i drift. Uppdatera teknikplanen med en kort notis om bytet när vi sätter upp databasen, så att avvikelsen är dokumenterad och kan tas upp i reflektionen.
+- **Docker från start:** Postgres körs lokalt med `docker compose` redan i första stegen, och API och frontend får egna Dockerfiles. Förklara varje rad i `Dockerfile` och `docker-compose.yml`.
+- **Clean Architecture är i fokus.** Dela upp backend i projekten Domain, Application, Infrastructure och Api (plus testprojekt), med beroenden som bara pekar inåt mot Domain. Förklara beroenderegeln tidigt med en enkel bild, och säg vid varje ny klass vilket lager den hör till och varför den inte får ligga i ett annat. Använd det som hör till på ett sätt som jag kan förklara: entiteter med regler i domänen, gränssnitt i Application som implementeras i Infrastructure, DTO:er i stället för entiteter ut ur API:t, validering, dependency injection och en central felhantering som svarar med ProblemDetails.
+- **Håll det begripligt.** Projektet är litet. Inför inte ett mönster eller ett bibliotek (t.ex. MediatR, CQRS, generiska repositories, AutoMapper) bara för att det är vanligt. Om du tycker att ett sådant gör nytta: förklara vad det ger, vad det kostar i komplexitet, och låt mig välja.
 
 ## Kraven för Del B
 ### Godkänt
@@ -96,7 +103,7 @@ Läraren bedömer hur arbetet gick till, inte bara resultatet. Därför:
 1. Läs filerna i tabellen ovan och sammanfatta kort vad vi ska bygga, så att jag ser att du har förstått.
 2. Kontrollera läget: `git status`, öppna issues och tavlan.
 3. Föreslå en plan i små steg, i en ordning där varje steg går att köra och testa (t.ex. projektstruktur och CI först, sedan datamodell, inloggning och därefter en story i taget, med backend, tester och frontend tillsammans). Förklara varför ordningen ser ut så.
-4. Ta upp de beslut jag behöver fatta innan vi börjar, med för- och nackdelar: lagerindelning, databas (planen säger SQL Server, men vad kostar det i drift?) och var appen ska driftsättas.
+4. Ta upp de beslut som återstår innan vi börjar, med för- och nackdelar: var appen ska driftsättas (med Docker och Postgres) och hur lagren i Clean Architecture ska se ut i just det här projektet.
 5. Vänta på mitt svar. Skriv ingen kod förrän jag har godkänt planen.
 
 **Varje gång därefter:** kolla `git status` och tavlan, säg var vi är i planen och vad nästa steg är, och fortsätt med ett steg i taget.
