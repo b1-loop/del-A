@@ -24,3 +24,4 @@
 | 2026-12-07 | Claude Code: skrev 18 user stories och 6 missbruksberättelser i 04 och skapade dem som issues (#13–#36) med fält och som sub-issues till epics, plus Epic 5 (#12) | Kontrollera MoSCoW, storlekar och acceptanskriterierna. Formuleringarna är AI:s, prioriteringen kommer från kundfråga 7 |
 | 2026-12-07 | Claude Code: gjorde en digital skiss i handritad stil av huvudflödet (skiss-1-huvudflode.png) i stället för pappersskisser | Skissen är AI-gjord och inte ritad av mig. Det står också i 05-design |
 | 2026-12-08 | Claude Code: skrev CLAUDE.md, instruktionerna som styr hur AI arbetar i Del B (en sak i taget, förklara all kod, kraven för G och VG, arbetsflöde i Git) | |
+| 2026-12-08 | Claude Code: skapade repot del-B för koden, flyttade epics, stories och Del B-uppgifter dit och flyttade CLAUDE.md dit. Del A-uppgifterna (#5–#11) ligger kvar här | |

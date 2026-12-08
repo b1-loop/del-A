@@ -6,6 +6,7 @@
 |---|---|
 | **Klickbar prototyp** | https://b1-loop.github.io/del-A/docs/05-design/ |
 | **GitHub Project** | https://github.com/users/b1-loop/projects/15 |
+| **Del B – koden** | https://github.com/b1-loop/del-B |
 | **Kund** | Nemanja (i rollen som Robin, driftchef ombordservice, fiktiv) |
 
 ## Uppdraget
@@ -65,7 +66,7 @@ Mer om tekniken finns i [06 – Teknisk plan](docs/06-teknisk-plan.md).
 
 ## Arbetssätt
 - **GitHub Project:** fälten Status, Priority, Size, Typ, Role och Iteration. Fältet heter "Typ" eftersom GitHub reserverar namnet "Type".
-- **Epics:** fem epics (#1–#4 och #12). Varje user story och missbruksberättelse är en sub-issue till sin epic och har fälten Priority, Size, Role och Typ ifyllda.
+- **Epics:** fem epics. De och alla stories flyttades till repot [del-B](https://github.com/b1-loop/del-B/issues) när bygget började, och ligger kvar i samma GitHub Project. Varje user story och missbruksberättelse är en sub-issue till sin epic och har fälten Priority, Size, Role och Typ ifyllda.
 - **Etiketter:** `story`, `security`, `use-case`, `design`, `docs`, `bug`, `frontend`, `backend`, `infra` och `epic`.
 - **Milestones:**
   - *Del A – Förstå kunden* (6 dec)
