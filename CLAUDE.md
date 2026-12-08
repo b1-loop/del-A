@@ -70,6 +70,8 @@ Jag måste kunna förklara varje del av projektet för min lärare. Kod som jag 
 
 **Missbruksberättelser som ska nekas och testas:** MB-1 (#31), MB-2 (#32), MB-3 (#33) och MB-6 (#36).
 
+**Uppgifter som inte är stories** finns också som issues på tavlan och följer samma flöde (issue, branch, PR med `Closes #nr`, flytta kortet): projektstruktur (#37), Docker compose med PostgreSQL (#38), datamodell och seed-data (#39), CI (#40), React-projektet (#41), Dockerfiles (#42), driftsättning (#43), CD (#44), mätvärden (#45), säkerhetsgenomgång (#46), reflektion (#47), README (#48) och demovideo med tagg `v1.0` (#49). Sätt CI (#40) tidigt, så att varje PR därefter byggs och testas. Om ett steg saknar issue: skapa en, lägg den i projektet och fyll i fälten Status, Priority, Size, Role och Typ.
+
 Should och Could (dubblettvarning, mönstervy, arkiv, passagerarmeddelanden) byggs bara om alla Must är klara, testade och driftsatta. Fråga mig först.
 
 **Regler som är lätta att missa** (alla finns i `docs/`):
