@@ -36,7 +36,7 @@ Ombord och i hamn jobbar många med olika roller: personal, skiftledare och rutt
 - **Citat:** "Det jag sa vid överlämningen är borta när nästa skift går på."
 
 ### Persona 3 – Sara, 44, ruttansvarig
-- **Roll:** Ruttansvarig för Göteborg–Kiel. Jobbar mest i land och följer upp hur det går över tid.
+- **Roll:** Ruttansvarig för Göteborg–Frederikshavn. Jobbar mest i land och följer upp hur det går över tid.
 - **Mål:** Se vilka problem som återkommer och få dem åtgärdade på riktigt, inte bara för stunden.
 - **Frustrationer:** Får bara höra om problemen i efterhand och i lösa ord. Hon kan inte se om samma fel har hänt tio gånger eller en gång.
 - **Citat:** "Jag vill veta vad som händer om och om igen, inte bara vad som hände igår."

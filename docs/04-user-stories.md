@@ -131,7 +131,7 @@ Som **ruttansvarig (Sara)** vill jag **att ett problem markeras som återkommand
 Som **ruttansvarig** vill jag **se antal problem per kategori och de mest återkommande problemen för min rutt** så att **jag ser var pengarna gör mest nytta**.
 
 **Acceptanskriterier**
-- Givet att jag är inloggad som ruttansvarig för Göteborg–Kiel, när jag öppnar mönstervyn, så ser jag antal problem per kategori och de mest återkommande problemen för de senaste 30 dagarna.
+- Givet att jag är inloggad som ruttansvarig för Göteborg–Frederikshavn, när jag öppnar mönstervyn, så ser jag antal problem per kategori och de mest återkommande problemen för de senaste 30 dagarna.
 - Givet att jag väljer arbetsplatsen "Terminal Göteborg", så ser jag bara terminalens problem.
 - Givet att det inte finns några problem under perioden, så ser jag ett tomt läge med förslag på en längre period.
 

@@ -33,7 +33,7 @@ erDiagram
   }
   ROUTE {
     int id PK
-    string name "t.ex. Göteborg–Kiel"
+    string name "t.ex. Göteborg–Frederikshavn"
   }
   WORKPLACE {
     int id PK
