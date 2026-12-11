@@ -105,7 +105,7 @@ body.shot{padding:0}body.shot .brief{display:none}body.shot .wrap{display:block}
 
 <script>
 const WP={
-  nordvag:{name:"M/S Nordvåg",sub:"Göteborg → Kiel 18:45 · skift 2",ship:true},
+  nordvag:{name:"M/S Nordvåg",sub:"Göteborg → Frederikshavn 18:45 · skift 2",ship:true},
   terminal:{name:"Terminal Göteborg",sub:"Hamn · skift 2",ship:false}
 };
 const ROLES={
@@ -235,7 +235,7 @@ const views={
         :el("p",{class:"s-work",style:"margin:0;font-weight:600"},"Väntar på kvittering"),
       state.acked?null:el("button",{class:"btn ghost",on:{click:()=>{state.acked=now();toast("Maria har kvitterat överlämningen")}}},"Visa som nästa skiftledare och kvittera"))}
     $("#screen").replaceChildren(...kids)},
-  monster(){bar("Mönster: Göteborg–Kiel","Senaste 30 dagarna",null);
+  monster(){bar("Mönster: Göteborg–Frederikshavn","Senaste 30 dagarna",null);
     const DATA={alla:[["Hytt",14],["Skyltning",8],["Butik",5],["Wifi",3]],nordvag:[["Hytt",14],["Butik",5],["Wifi",3],["Skyltning",2]],terminal:[["Skyltning",6],["Städning",2]]};
     const data=DATA[state.filter];const max=Math.max(...data.map(d=>d[1]));
     const f=el("select",{id:"filter",on:{change:e=>go("monster",{filter:e.target.value})}},
@@ -248,7 +248,7 @@ const views={
       el("div",{class:"sec"},"Mest återkommande"),
       ...(rec.length?rec.map(card):[el("p",{class:"empty"},"Inga återkommande problem under perioden.")]),
       el("button",{class:"btn ghost",on:{click:()=>go("arkiv",{q:"",from:"monster"})}},"Arkiv"))},
-  arkiv(){bar("Arkiv",state.role==="rutt"?"Göteborg–Kiel":WP[myWp()].name,()=>go(state.role==="rutt"?"monster":"avgang"));
+  arkiv(){bar("Arkiv",state.role==="rutt"?"Göteborg–Frederikshavn":WP[myWp()].name,()=>go(state.role==="rutt"?"monster":"avgang"));
     const q=el("input",{id:"q",type:"search",placeholder:"Sök på plats eller kategori",value:state.q});
     const list=el("div",{style:"display:grid;gap:12px"});
     const upd=()=>{state.q=q.value;const t=q.value.trim().toLowerCase();
@@ -258,7 +258,7 @@ const views={
     $("#screen").replaceChildren(el("label",{},"Sök",q),
       el("label",{},"Period",el("select",{id:"aper"},el("option",{},"Senaste året"),el("option",{},"Senaste 30 dagarna"),el("option",{},"Allt"))),
       list,el("p",{class:"empty",style:"margin:0"},"Inget raderas. Stängda problem sparas och går att söka fram minst ett år bakåt."))},
-  meddelande(){bar("Meddelande till passagerare","Göteborg → Kiel 18:45",()=>go("avgang"));
+  meddelande(){bar("Meddelande till passagerare","Göteborg → Frederikshavn 18:45",()=>go("avgang"));
     const t=el("textarea",{id:"mtxt",maxlength:"200"},"Restaurangen stänger 21:00 ikväll.");
     const c=el("small",{class:"empty"});const upd=()=>c.textContent=t.value.length+" / 200 tecken";t.addEventListener("input",upd);upd();
     $("#screen").replaceChildren(el("label",{},"Meddelande",t),c,
@@ -266,7 +266,7 @@ const views={
       el("button",{class:"btn",on:{click:()=>{if(!t.value.trim())return;state.messages.unshift({time:now(),text:t.value.trim()});toast("Meddelandet är publicerat på avgångens sida")}}},"Skicka"),
       el("button",{class:"btn ghost",on:{click:()=>go("passagerare")}},"Se som passagerare"),
       el("p",{class:"empty",style:"margin:0"},"Visas på en publik sida för avgången, utan inloggning."))},
-  passagerare(){bar("Din resa","Göteborg → Kiel 18:45",state.role==="skiftledare"?()=>go("meddelande"):null);
+  passagerare(){bar("Din resa","Göteborg → Frederikshavn 18:45",state.role==="skiftledare"?()=>go("meddelande"):null);
     $("#screen").replaceChildren(el("div",{class:"sec"},"Meddelanden från besättningen"),
       ...state.messages.map(m=>el("div",{class:"msg"},el("small",{},m.time),el("p",{style:"margin:2px 0 0"},m.text))))}
 };

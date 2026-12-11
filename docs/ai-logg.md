@@ -25,3 +25,4 @@
 | 2026-12-07 | Claude Code: gjorde en digital skiss i handritad stil av huvudflödet (skiss-1-huvudflode.png) i stället för pappersskisser | Skissen är AI-gjord och inte ritad av mig. Det står också i 05-design |
 | 2026-12-08 | Claude Code: skrev CLAUDE.md, instruktionerna som styr hur AI arbetar i Del B (en sak i taget, förklara all kod, kraven för G och VG, arbetsflöde i Git) | |
 | 2026-12-08 | Claude Code: skapade repot del-B för koden, flyttade epics, stories och Del B-uppgifter dit och flyttade CLAUDE.md dit. Del A-uppgifterna (#5–#11) ligger kvar här | |
+| 2026-12-11 | Claude Code: rättning 1 efter lärarens återkoppling. Bytte Göteborg–Kiel mot Göteborg–Frederikshavn i 01, 04, 06, wireframes och prototypen. I wireframes förkortades Göteborg till Gbg på tre rader och rubriken Mönster delades på två, för att rutorna skulle behålla sin bredd. Skärmbilderna är inte omtagna än | |
