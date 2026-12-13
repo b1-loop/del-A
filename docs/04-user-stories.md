@@ -26,7 +26,7 @@ User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](
 | US-2.2 | Kvittera en överlämning | Skiftledare | Must | UC-4 |
 | US-2.3 | Få en påminnelse om en okvitterad överlämning | Skiftledare | Could | UC-4 |
 | US-3.1 | Se att ett problem är återkommande | Personal, Ruttansvarig | Should | UC-1, UC-5 |
-| US-3.2 | Se mönster per kategori och arbetsplats | Ruttansvarig | Should | UC-5 |
+| US-3.2 | Se de fem vanligaste återkommande problemen per fartyg | Ruttansvarig | Should | UC-5 |
 | US-3.3 | Söka bland stängda problem | Personal, Skiftledare, Ruttansvarig | Should | UC-8 |
 | US-4.1 | Skicka ett meddelande till passagerarna | Skiftledare | Could | UC-6 |
 | US-4.2 | Läsa meddelanden för min avgång | Passagerare | Could | UC-7 |
@@ -141,12 +141,15 @@ Som **ruttansvarig (Sara)** vill jag **att ett problem markeras som återkommand
 - Givet att det förra problemet stängdes för 40 dagar sedan, när samma kategori och plats loggas igen, så markeras det inte som återkommande.
 - Givet ett återkommande problem, när personalen öppnar det, så ser de hur många gånger det har loggats och kan gå till de tidigare problemen i arkivet.
 
-### US-3.2 – Se mönster per kategori och arbetsplats (Should)
-Som **ruttansvarig** vill jag **se antal problem per kategori och de mest återkommande problemen för min rutt** så att **jag ser var pengarna gör mest nytta**.
+### US-3.2 – Se de fem vanligaste återkommande problemen per fartyg (Should)
+Som **ruttansvarig (Sara)** vill jag **se de fem vanligaste återkommande problemen per fartyg de senaste 30 dagarna** så att **jag kan beställa en riktig lagning på det fartyg där samma fel kommer tillbaka** **(S4)**.
 
 **Acceptanskriterier**
-- Givet att jag är inloggad som ruttansvarig för Göteborg–Frederikshavn, när jag öppnar mönstervyn, så ser jag antal problem per kategori och de mest återkommande problemen för de senaste 30 dagarna.
-- Givet att jag väljer arbetsplatsen "Terminal Göteborg", så ser jag bara terminalens problem.
+- Givet att jag är inloggad som ruttansvarig för Göteborg–Frederikshavn, när jag öppnar mönstervyn, så ser jag för varje fartyg på rutten en egen lista med de fem vanligaste återkommande problemen de senaste 30 dagarna, det vanligaste först, med hur många gånger varje har loggats.
+- Givet att ett fartyg har fler än fem återkommande problem under perioden, när listan visas, så visas bara de fem vanligaste. Har fartyget inga, så står det att det inte finns några återkommande problem.
+- Givet att rutten har en terminal, när mönstervyn visas, så har terminalen en egen lista på samma sätt som fartygen.
+- Givet mönstervyn, när den visas, så ser jag också antal problem per kategori under perioden.
+- Givet att jag väljer arbetsplatsen "Terminal Göteborg", så ser jag bara terminalens lista och terminalens antal per kategori.
 - Givet att det inte finns några problem under perioden, så ser jag ett tomt läge med förslag på en längre period.
 
 ### US-3.3 – Söka bland stängda problem (Should)

@@ -114,6 +114,7 @@ erDiagram
 - **Tre statusar:** Öppen, Åtgärdad och Kan inte åtgärdas ombord **(KF-5)**. Bara skiftledaren stänger ett problem, och kommentaren om vad som gjordes är obligatorisk **(KF-1, KF-5)**.
 - **Stängt betyder arkiverat:** inget raderas. Ett stängt problem försvinner från listan över öppna problem men finns kvar och går att söka fram i minst ett år **(KF-4)**. Därför finns ingen DELETE-endpoint för problem.
 - **Återkommande med `recurrenceKey`:** arbetsplats, kategori och plats ihop, t.ex. `nordvag:hytt:7312`. Platsen normaliseras: gemener och utan extra mellanslag. När ett nytt problem loggas och samma nyckel finns inom 30 dagar sätts `isRecurring` **(KF-6)**.
+- **Mönster per fartyg:** ruttansvarig ser de fem vanligaste återkommande problemen per fartyg de senaste 30 dagarna **(S4)**, eftersom en lagning beställs för ett visst fartyg. En gemensam lista för rutten hade visat att något återkommer men inte var. Terminalen får en egen lista på samma sätt.
 - **Dubblettvarning:** om det redan finns ett *öppet* problem med samma nyckel föreslår appen en kommentar på det i stället för ett nytt problem. Det är en annan regel än "återkommande", som gäller problem som redan har stängts.
 - **Ett skift är en avgång:** `SHIFT` har inga egna start- och sluttider. Skiftet pekar på en avgång, och dess tid är avgångens tid. Ett fartyg har ett skift per avgång. Terminalen har inga egna avgångar, så dess skift hör till avgången som terminalen betjänar, och överlämningen fungerar då likadant på båda ställena. Förenklingen bygger på kundens svar den 7 december, så som läraren återgav det i återkopplingen på Del A. Hur terminalens skift ska kopplas är mitt eget antagande.
 - **Rätta i stället för att radera:** den som loggade ett problem får rätta kategori, plats, svårighetsgrad och beskrivning så länge samma skift pågår, och skiftledaren får rätta alla öppna problem på sin arbetsplats **(S6)**. Varje rättning blir en händelse av typen `Rattad`, med det som stod förut i `previousValues`. Stängda problem rättas inte. Rättas kategorin eller platsen räknas `recurrenceKey` och `isRecurring` om.
@@ -165,7 +166,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 | POST | `/api/shifts/{id}/handover` | Lämna över skift | Skiftledare (eget skift) |
 | GET | `/api/handovers/pending` | Överlämningar som väntar på mig | Skiftledare |
 | POST | `/api/handovers/{id}/acknowledge` | Kvittera överlämning | Skiftledare (mottagare) |
-| GET | `/api/routes/{id}/patterns?from=&to=&workplaceId=` | Antal per kategori och de mest återkommande problemen | Ruttansvarig (egen rutt) |
+| GET | `/api/routes/{id}/patterns?from=&to=&workplaceId=` | Antal per kategori, och för varje arbetsplats på rutten de fem vanligaste återkommande problemen under perioden. Utan `from` och `to` gäller de senaste 30 dagarna | Ruttansvarig (egen rutt) |
 | POST | `/api/departures/{id}/messages` | Skicka passagerarmeddelande, max 200 tecken | Skiftledare (eget fartyg) |
 | DELETE | `/api/messages/{id}` | Ta bort ett meddelande | Skiftledare (eget fartyg) |
 | GET | `/api/public/departures/{publicCode}/messages` | Aktiva meddelanden, publik | Alla, utan inloggning |

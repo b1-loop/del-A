@@ -154,11 +154,12 @@ Alla öppna problem följer alltid med. Skiftledaren kan inte välja bort något
 - **Förvillkor:** Den ruttansvariga är inloggad och har ansvar för minst en rutt.
 - **Huvudflöde:**
   1. Den ruttansvariga öppnar mönstervyn.
-  2. Den ruttansvariga väljer rutt och period, t.ex. senaste 30 dagarna.
-  3. Systemet visar antal problem per kategori och en lista över de mest återkommande problemen **(KF-6)**.
+  2. Den ruttansvariga väljer rutt och period. Senaste 30 dagarna är förvalt.
+  3. Systemet visar antal problem per kategori, och för varje fartyg på rutten en lista med de fem vanligaste återkommande problemen under perioden, det vanligaste först **(S4, KF-6)**. Terminalen har en egen lista.
   4. Den ruttansvariga öppnar ett problem för att se historiken och vilka åtgärder som har gjorts.
 - **Alternativa flöden:**
-  - 2a. Den ruttansvariga filtrerar på en arbetsplats, t.ex. ett visst fartyg eller en terminal.
+  - 2a. Den ruttansvariga filtrerar på en arbetsplats, t.ex. ett visst fartyg eller en terminal: systemet visar bara den arbetsplatsens lista och antal.
+  - 3b. En arbetsplats har inga återkommande problem under perioden: systemet visar det under arbetsplatsens namn.
 - **Felflöden:**
   - 3a. Inga problem under perioden: systemet visar ett tomt läge och föreslår en längre period.
   - 2b. Den ruttansvariga försöker se en rutt som hen inte ansvarar för: systemet nekar.

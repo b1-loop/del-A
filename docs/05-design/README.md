@@ -47,6 +47,7 @@ Nio vyer och en undervy: se [wireframes.md](wireframes.md).
 | 8 | Meddelanden får vara högst 200 tecken. |
 | S3, S8 (svar till andra i klassen) | Fältet svårighetsgrad (Låg, Medel, Hög) i V3, utan förval. Svårighetsgraden visas i V2, V4 och V5, och problem med Hög ligger överst. Infört efter lärarens återkoppling. |
 | 9 | Ingen kategori för säkerhet. Hänvisningen visas direkt under kategorivalet. |
+| S4 (svar till andra i klassen) | V6 visar de fem vanligaste återkommande problemen per fartyg de senaste 30 dagarna, i stället för en gemensam lista för rutten. Terminalen har en egen lista. Infört efter lärarens återkoppling. |
 | S6 (svar till andra i klassen) | Ny undervy V4b – Rätta problem. Den som loggade ett problem kan rätta det samma skift, och skiftledaren kan rätta alla öppna. Det som stod förut visas i historiken. Infört efter lärarens återkoppling. |
 
 ## Klickbar prototyp
