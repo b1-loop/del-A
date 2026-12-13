@@ -35,7 +35,8 @@
 | [05 – Design](docs/05-design/README.md) | Skisser, [wireframes för nio vyer och en undervy](docs/05-design/wireframes.md) och den klickbara prototypen |
 | [06 – Teknisk plan](docs/06-teknisk-plan.md) | ER-diagram, arkitektur, API-endpoints, behörighetsmatris och mätvärden |
 | [AI-logg](docs/ai-logg.md) | Vad AI användes till och vad jag själv ändrade och tog ställning till |
-| [GitHub Project, skärmdumpar](docs/board/del-a/) | Skärmdumpar av varje vy i GitHub Project, en per inlämning |
+| [GitHub Project, skärmdumpar](docs/board/del-a/) | Skärmdumpar av varje vy i GitHub Project vid inlämningen av Del A |
+| [GitHub Project, skärmdumpar efter rättningen](docs/board/del-b/) | Samma fyra vyer den 13 december 2026. Kolumnen Iteration syns i tabellvyerna, och Roadmap visar korten per vecka |
 
 ## Prototypen
 Prototypen visar huvudflödet för varje roll. Välj en roll till vänster på sidan.
@@ -65,7 +66,7 @@ python scripts/bygg-pages.py
 Mer om tekniken finns i [06 – Teknisk plan](docs/06-teknisk-plan.md).
 
 ## Arbetssätt
-- **GitHub Project:** fälten Status, Priority, Size, Typ, Role och Iteration. Fältet heter "Typ" eftersom GitHub reserverar namnet "Type".
+- **GitHub Project:** fälten Status, Priority, Size, Typ, Role och Iteration. Fältet heter "Typ" eftersom GitHub reserverar namnet "Type". Varje kort hör till en iteration på en vecka (v49, v50 eller v51), och vyn Roadmap ritar korten efter den.
 - **Epics:** fem epics. De och alla stories flyttades till repot [del-B](https://github.com/b1-loop/del-B/issues) när bygget började, och ligger kvar i samma GitHub Project. Varje user story och missbruksberättelse är en sub-issue till sin epic och har fälten Priority, Size, Role och Typ ifyllda.
 - **Etiketter:** `story`, `security`, `use-case`, `design`, `docs`, `bug`, `frontend`, `backend`, `infra` och `epic`.
 - **Milestones:**
@@ -88,7 +89,8 @@ docs/
 │   └── bilder/          skärmdumpar av prototypen
 ├── 06-teknisk-plan.md
 ├── ai-logg.md
-└── board/del-a/         skärmdumpar av GitHub Project vid inlämning av Del A
+├── board/del-a/         skärmdumpar av GitHub Project vid inlämning av Del A
+└── board/del-b/         samma vyer efter rättningen, med Iteration och Roadmap
 scripts/
 └── bygg-pages.py        bygger index.html från prototyp.html
 ```
