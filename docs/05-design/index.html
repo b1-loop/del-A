@@ -274,13 +274,15 @@ const views={
     const data=DATA[state.filter];const max=Math.max(...data.map(d=>d[1]));
     const f=el("select",{id:"filter",on:{change:e=>go("monster",{filter:e.target.value})}},
       ...[["alla","Alla arbetsplatser"],["nordvag","M/S Nordvåg"],["terminal","Terminal Göteborg"]].map(([v,t])=>{const o=el("option",{value:v},t);if(v===state.filter)o.selected=true;return o}));
-    const seen=new Set(),rec=state.problems.filter(inScope).filter(p=>recCount(p)>1).sort((a,b)=>recCount(b)-recCount(a)||a.days-b.days).filter(p=>!seen.has(key(p))&&seen.add(key(p)));
+    // De fem vanligaste återkommande problemen per arbetsplats (S4). Samma kategori och plats räknas en gång.
+    const wps=state.filter==="alla"?["nordvag","terminal"]:[state.filter];
+    const top=wp=>{const seen=new Set();return state.problems.filter(p=>p.wp===wp&&recCount(p)>1).sort((a,b)=>recCount(b)-recCount(a)||a.days-b.days).filter(p=>!seen.has(key(p))&&seen.add(key(p))).slice(0,5)};
     $("#screen").replaceChildren(
       el("div",{class:"row"},el("label",{style:"flex:1"},"Period",el("select",{id:"period"},el("option",{},"30 dagar"),el("option",{},"90 dagar"),el("option",{},"1 år"))),el("label",{style:"flex:1"},"Plats",f)),
       el("div",{class:"sec"},"Per kategori"),
       el("div",{class:"bars"},...data.map(([k,v])=>el("div",{},el("span",{},k),el("i",{style:"width:"+(v/max*100)+"%"}),el("span",{},String(v))))),
-      el("div",{class:"sec"},"Mest återkommande"),
-      ...(rec.length?rec.map(card):[el("p",{class:"empty"},"Inga återkommande problem under perioden.")]),
+      el("div",{class:"sec"},"Fem vanligaste återkommande per fartyg"),
+      ...wps.flatMap(wp=>{const t=top(wp);return[el("b",{},WP[wp].name),...(t.length?t.map(card):[el("p",{class:"empty",style:"margin:0"},"Inga återkommande problem under perioden.")])]}),
       el("button",{class:"btn ghost",on:{click:()=>go("arkiv",{q:"",from:"monster"})}},"Arkiv"))},
   arkiv(){bar("Arkiv",state.role==="rutt"?"Göteborg–Frederikshavn":WP[myWp()].name,()=>go(state.role==="rutt"?"monster":"avgang"));
     const q=el("input",{id:"q",type:"search",placeholder:"Sök på plats eller kategori",value:state.q});

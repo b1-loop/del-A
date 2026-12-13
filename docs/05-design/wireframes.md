@@ -176,15 +176,16 @@ Alla öppna problem följer alltid med och kan inte väljas bort. Problem med sv
 │ Butik     ████        5   │
 │ Wifi      ██          3   │
 ├───────────────────────────┤
-│ Mest återkommande         │
+│ Återkommande, topp 5      │
+│ M/S Nordvåg               │
 │ 1. Hytt 7312         (3)  │
-│    M/S Nordvåg            │
-│ 2. Gate B, skylt     (3)  │
-│    Terminal Göteborg      │
+│ 2. Butik däck 7      (2)  │
+│ Terminal Göteborg         │
+│ 1. Gate B, skylt     (3)  │
 │                     ▸     │
 └───────────────────────────┘
 ```
-Återkommande = samma kategori och plats inom 30 dagar (kundfråga 6). Filtret "Plats" väljer ett fartyg eller en terminal.
+Återkommande = samma kategori och plats inom 30 dagar (kundfråga 6). Varje fartyg har en egen lista med sina fem vanligaste återkommande problem de senaste 30 dagarna, det vanligaste först (S4), och terminalen har en egen lista. Filtret "Plats" väljer ett fartyg eller en terminal och visar då bara den listan.
 
 ---
 
