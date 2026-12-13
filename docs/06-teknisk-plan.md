@@ -10,6 +10,7 @@ erDiagram
   WORKPLACE ||--o{ DEPARTURE : "fartyget kör"
   WORKPLACE ||--o{ ISSUE : "problemet finns på"
   WORKPLACE ||--o{ SHIFT : "bemannas av"
+  DEPARTURE ||--o{ SHIFT : "är skiftet för"
   WORKPLACE ||--o{ USER : "arbetsplats för"
   DEPARTURE |o--o{ ISSUE : "upptäcktes på"
   DEPARTURE ||--o{ PASSENGER_MESSAGE : "visas för"
@@ -51,10 +52,9 @@ erDiagram
   }
   SHIFT {
     int id PK
-    int workplaceId FK
+    int departureId FK "skiftet är avgången"
+    int workplaceId FK "fartyget, eller terminalen som betjänar avgången"
     int shiftLeaderId FK
-    datetime startsAt
-    datetime endsAt
   }
   CATEGORY {
     int id PK
@@ -81,9 +81,10 @@ erDiagram
     int id PK
     int issueId FK
     int userId FK
-    string type "Skapad | Kommentar | Stangd"
+    string type "Skapad | Kommentar | Rattad | Stangd"
     string toStatus
     string comment
+    string previousValues "det som stod före en rättning"
     datetime at
   }
   HANDOVER {
@@ -114,6 +115,8 @@ erDiagram
 - **Stängt betyder arkiverat:** inget raderas. Ett stängt problem försvinner från listan över öppna problem men finns kvar och går att söka fram i minst ett år **(KF-4)**. Därför finns ingen DELETE-endpoint för problem.
 - **Återkommande med `recurrenceKey`:** arbetsplats, kategori och plats ihop, t.ex. `nordvag:hytt:7312`. Platsen normaliseras: gemener och utan extra mellanslag. När ett nytt problem loggas och samma nyckel finns inom 30 dagar sätts `isRecurring` **(KF-6)**.
 - **Dubblettvarning:** om det redan finns ett *öppet* problem med samma nyckel föreslår appen en kommentar på det i stället för ett nytt problem. Det är en annan regel än "återkommande", som gäller problem som redan har stängts.
+- **Ett skift är en avgång:** `SHIFT` har inga egna start- och sluttider. Skiftet pekar på en avgång, och dess tid är avgångens tid. Ett fartyg har ett skift per avgång. Terminalen har inga egna avgångar, så dess skift hör till avgången som terminalen betjänar, och överlämningen fungerar då likadant på båda ställena. Förenklingen bygger på kundens svar den 7 december, så som läraren återgav det i återkopplingen på Del A. Hur terminalens skift ska kopplas är mitt eget antagande.
+- **Rätta i stället för att radera:** den som loggade ett problem får rätta kategori, plats, svårighetsgrad och beskrivning så länge samma skift pågår, och skiftledaren får rätta alla öppna problem på sin arbetsplats **(S6)**. Varje rättning blir en händelse av typen `Rattad`, med det som stod förut i `previousValues`. Stängda problem rättas inte. Rättas kategorin eller platsen räknas `recurrenceKey` och `isRecurring` om.
 - **Historik med `ISSUE_EVENT`:** varje ändring sparas som en händelse, så att det syns vem som gjorde vad och när.
 - **Samtidiga ändringar med `version`:** om två personer ändrar samma problem samtidigt nekas den andra ändringen (409), och användaren får se den senaste versionen.
 - **Ingen kategori för säkerhet:** säkerhet loggas inte här **(KF-9)**. Kategorierna seedas utan "Säkerhet", och appen visar en hänvisning till säkerhetsrapporteringen vid kategorivalet.
@@ -156,6 +159,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 | POST | `/api/workplaces/{id}/issues` | Logga nytt problem. Svarar med en dubblettvarning om samma problem redan är öppet | Personal, Skiftledare (egen arbetsplats) |
 | GET | `/api/issues/{id}` | Ett problem med historik | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
 | POST | `/api/issues/{id}/comments` | Lägg till en kommentar | Personal, Skiftledare (egen arbetsplats) |
+| PUT | `/api/issues/{id}` | Rätta kategori, plats, svårighetsgrad eller beskrivning på ett öppet problem. Det som stod förut sparas i historiken | Personal (eget problem, samma skift), Skiftledare (egen arbetsplats) |
 | POST | `/api/issues/{id}/close` | Stäng som Åtgärdad eller Kan inte åtgärdas ombord, kommentar krävs | Skiftledare (egen arbetsplats) |
 | GET | `/api/issues/search?q=&workplaceId=&from=&to=` | Sök bland stängda problem, minst ett år bakåt | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
 | POST | `/api/shifts/{id}/handover` | Lämna över skift | Skiftledare (eget skift) |
@@ -178,6 +182,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 | Se öppna problem | Egen arbetsplats | Egen arbetsplats | Egen rutt | – | – |
 | Logga problem | Egen arbetsplats | Egen arbetsplats | – | – | – |
 | Kommentera problem | Egen arbetsplats | Egen arbetsplats | – | – | – |
+| Rätta ett öppet problem | Eget problem, samma skift **(S6)** | Egen arbetsplats | – | – | – |
 | Stänga problem (Åtgärdad / Kan inte åtgärdas ombord) | – **(KF-1)** | Egen arbetsplats | – | – | – |
 | Söka i arkivet | Egen arbetsplats | Egen arbetsplats | Egen rutt | – | – |
 | Radera problem | – | – | – | – | – |
@@ -189,7 +194,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 | Lägga in avgångar och användare | – | – | – | Ja | – |
 
 **Data per roll**
-- **Personal:** problem, historik och arkiv för sin egen arbetsplats. Besättningen ser sitt fartyg och hamnpersonalen sin terminal **(KF-3)**.
+- **Personal:** problem, historik och arkiv för sin egen arbetsplats. Besättningen ser sitt fartyg och hamnpersonalen sin terminal **(KF-3)**. Personalen kan rätta sina egna problem under samma skift **(S6)**.
 - **Skiftledare:** samma som personalen, plus stängning, överlämningar för sina skift och meddelanden för sitt fartyg.
 - **Ruttansvarig:** alla problem, arkivet och mönster för sina rutter, men bara att läsa.
 - **Admin:** avgångar och användare, men inga problem. Admin behövs för seed-data och är ingen persona.

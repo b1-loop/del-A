@@ -7,7 +7,7 @@ User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](
 | Prioritet | Betyder | Stories |
 |---|---|---|
 | **Must** | Utan det här fungerar inte första versionen | US-1.1, US-1.2, US-1.4, US-1.5, US-1.6, US-1.7, US-2.1, US-2.2, US-5.1, US-5.2 |
-| **Should** | Viktigt, men första versionen går att använda utan det | US-1.3, US-3.1, US-3.2, US-3.3 |
+| **Should** | Viktigt, men första versionen går att använda utan det | US-1.3, US-1.8, US-3.1, US-3.2, US-3.3 |
 | **Could** | Bra att ha om tiden räcker | US-2.3, US-4.1, US-4.2, US-4.3 |
 | **Won't** (nu) | Inte i första versionen | Offline-stöd (kundfråga 10) |
 
@@ -21,6 +21,7 @@ User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](
 | US-1.5 | Kommentera ett problem | Personal | Must | UC-1 |
 | US-1.6 | Stänga ett problem med en kommentar | Skiftledare | Must | UC-2 |
 | US-1.7 | Logga problem i terminalen | Personal i hamn | Must | UC-1 |
+| US-1.8 | Rätta mitt eget problem samma skift | Personal, Skiftledare | Should | UC-9 |
 | US-2.1 | Lämna över mitt skift | Skiftledare | Must | UC-3 |
 | US-2.2 | Kvittera en överlämning | Skiftledare | Must | UC-4 |
 | US-2.3 | Få en påminnelse om en okvitterad överlämning | Skiftledare | Could | UC-4 |
@@ -92,9 +93,20 @@ Som **personal i hamnen (Omar)** vill jag **logga problem på terminalen och int
 - Givet att jag arbetar i Terminal Göteborg, när jag loggar ett problem, så kopplas det till terminalen och inte till någon avgång.
 - Givet att jag arbetar i terminalen, när jag öppnar startvyn, så ser jag bara terminalens problem och inte fartygens.
 
+### US-1.8 – Rätta mitt eget problem samma skift (Should)
+Som **servicevärd ombord (Ida)** vill jag **rätta ett problem som jag själv har loggat, så länge skiftet pågår** så att **ett fel hyttnummer eller en fel svårighetsgrad inte blir kvar och lurar nästa skift** **(S6)**.
+
+**Acceptanskriterier**
+- Givet att jag loggade ett problem under det skift som pågår, när jag ändrar kategori, plats, svårighetsgrad eller beskrivning och sparar, så visas de nya uppgifterna, och historiken visar att jag rättade, när, och vad som stod förut.
+- Givet att jag är skiftledare på arbetsplatsen, när jag rättar ett öppet problem, så går det oavsett vem som loggade det och under vilket skift.
+- Givet att jag rättar kategorin eller platsen, när ändringen sparas, så räknas det om ifall problemet är återkommande.
+- Givet att jag tömmer kategori, plats, svårighetsgrad eller beskrivning, när jag sparar, så sparas inget och jag ser vad som saknas.
+- Givet att problemet är stängt, när jag öppnar det, så finns ingen möjlighet att rätta det.
+
 ---
 
 ## Epic 2: Överlämning mellan skift
+Ett skift är en avgång: skiftet börjar när avgången går och slutar när den kommer fram. På fartyget är det avgången som pågår, och i terminalen den avgång som terminalen betjänar. Det bygger på kundens svar den 7 december, så som läraren återgav det i återkopplingen på Del A.
 
 ### US-2.1 – Lämna över mitt skift (Must)
 Som **skiftledare** vill jag **lämna över alla öppna problem och en kommentar till nästa skift** så att **inget olöst problem försvinner vid skiftbytet** **(KF-7)**.
@@ -236,3 +248,13 @@ Som **utomstående** vill jag **prova många lösenord** för att **komma in på
 **Ska nekas**
 - Givet fem misslyckade inloggningar på samma konto inom 15 minuter, när jag försöker igen, så låses kontot tillfälligt.
 - Givet ett misslyckat försök, när felet visas, så avslöjar det inte om anställningsnumret finns.
+
+### MB-7 – Ändra någon annans problem, eller sitt eget i efterhand
+Som **anställd med rollen Personal** vill jag **ändra ett problem som en kollega har loggat, eller mitt eget efter att skiftet är slut** för att **få det att se ut som att något annat rapporterades** **(S6)**.
+
+**Ska nekas**
+- Givet att en kollega loggade problemet, när jag skickar `PUT /api/issues/{id}` direkt till API:t, så nekas anropet med 403, och inget ändras.
+- Givet att jag loggade problemet under ett tidigare skift, när jag försöker rätta det, så nekas anropet med 403.
+- Givet ett stängt problem, när någon försöker rätta det, också skiftledaren, så nekas anropet och problemet är oförändrat.
+- Givet ett problem på en annan arbetsplats, eller att jag är ruttansvarig, när jag försöker rätta det, så nekas anropet med 403.
+- Givet en rättning som går igenom, när den sparas, så står det som stod förut kvar i historiken. Det går inte att rätta utan spår.

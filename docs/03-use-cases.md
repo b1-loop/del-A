@@ -1,12 +1,12 @@
 # 03 – Use cases
 
-Use cases för Serviceloggen, uppdaterade efter kundens svar i [02 – Kundfrågor](02-kundfragor.md). Hänvisningar som **(KF-n)** visar vilket svar ett flöde kommer från.
+Use cases för Serviceloggen, uppdaterade efter kundens svar i [02 – Kundfrågor](02-kundfragor.md). Hänvisningar som **(KF-n)** visar vilket svar ett flöde kommer från. **(S-n)** är kundens svar till andra i klassen om samma case.
 
 ## Aktörer
 | Aktör | Beskrivning |
 |---|---|
-| Personal | Besättning ombord, t.ex. Ida, servicevärd, och hamnpersonal i terminalen. Var och en är kopplad till en arbetsplats: ett fartyg eller en terminal **(KF-3)**. Loggar och kommenterar problem. |
-| Skiftledare | Ansvarar för ett skift, t.ex. Anton. Kan göra allt som personalen kan, och dessutom stänga problem, lämna över skift och skicka meddelanden till passagerare **(KF-1)**. |
+| Personal | Besättning ombord, t.ex. Ida, servicevärd, och hamnpersonal i terminalen. Var och en är kopplad till en arbetsplats: ett fartyg eller en terminal **(KF-3)**. Loggar och kommenterar problem, och kan rätta sina egna problem under samma skift **(S6)**. |
+| Skiftledare | Ansvarar för ett skift, alltså en avgång, t.ex. Anton. Kan göra allt som personalen kan, och dessutom stänga problem, lämna över skift och skicka meddelanden till passagerare **(KF-1)**. |
 | Ruttansvarig | Följer upp problem över tid för en eller flera rutter, t.ex. Sara. Läser men ändrar inget. |
 | Passagerare | Läser meddelanden för sin avgång på en publik sida, utan inloggning **(KF-8)**. |
 
@@ -28,16 +28,19 @@ flowchart LR
     UC6((UC-6 Skicka meddelande<br/>till passagerare))
     UC7((UC-7 Läsa meddelanden))
     UC8((UC-8 Söka i arkivet))
+    UC9((UC-9 Rätta problem))
   end
 
   P --- UC0
   P --- UC1
   P --- UC8
+  P --- UC9
   S --- UC0
   S --- UC1
   S --- UC2
   S --- UC3
   S --- UC4
+  S --- UC9
   S --- UC6
   S --- UC8
   R --- UC0
@@ -114,7 +117,7 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 
 ## UC-3: Lämna över skift
 - **Aktör:** Skiftledare
-- **Förvillkor:** Skiftledaren är inloggad och har ett pågående skift.
+- **Förvillkor:** Skiftledaren är inloggad och har ett pågående skift. Ett skift är en avgång: på fartyget den avgång som pågår, och i terminalen den avgång som terminalen betjänar.
 - **Huvudflöde:**
   1. Skiftledaren väljer "Överlämning".
   2. Systemet listar alla öppna problem på arbetsplatsen, återkommande först.
@@ -207,3 +210,26 @@ Alla öppna problem följer alltid med. Skiftledaren kan inte välja bort något
 - **Felflöden:**
   - 3a. Inga träffar: systemet visar det och föreslår en bredare sökning.
   - 3b. Användaren försöker söka på en annan arbetsplats än sin egen: systemet nekar.
+
+---
+
+## UC-9: Rätta problem
+- **Aktör:** Personal (den som loggade problemet), Skiftledare **(S6)**
+- **Förvillkor:** Användaren är inloggad. Problemet är öppet och finns på användarens arbetsplats.
+- **Huvudflöde:**
+  1. Användaren öppnar ett problem som hen själv loggade under det skift som pågår.
+  2. Användaren väljer "Rätta".
+  3. Systemet visar formuläret ifyllt med kategori, plats, svårighetsgrad och beskrivning.
+  4. Användaren ändrar det som var fel och sparar.
+  5. Systemet sparar de nya uppgifterna och lägger en händelse i historiken: vem som rättade, när, och vad som stod förut. Inget raderas.
+  6. Om kategorin eller platsen ändrades räknar systemet om ifall problemet är återkommande.
+- **Alternativa flöden:**
+  - 1a. Användaren är skiftledare: hen får rätta alla öppna problem på sin arbetsplats, oavsett vem som loggade dem och under vilket skift.
+  - 4a. Användaren sparar utan att ha ändrat något: inget sparas och ingen händelse läggs till.
+- **Felflöden:**
+  - 2a. Problemet loggades av någon annan, eller under ett tidigare skift: personalen ser inte "Rätta", och ett anrop direkt till API:t nekas.
+  - 2b. Problemet är stängt: det kan inte rättas av någon. Det ligger i arkivet.
+  - 4b. Kategori, plats, svårighetsgrad eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
+  - 4c. Någon annan har ändrat problemet under tiden: systemet nekar och visar den senaste versionen.
+
+"Samma skift" betyder att det skift som pågick på arbetsplatsen när problemet loggades fortfarande pågår. Ett problem som loggades när inget skift pågick kan bara rättas av skiftledaren.

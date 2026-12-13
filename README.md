@@ -31,8 +31,8 @@
 | [01 – Företaget](docs/01-foretaget.md) | Företaget med egna ord, källor, intressenter, personas, problemet och scope |
 | [02 – Kundfrågor](docs/02-kundfragor.md) | Tio kundfrågor, kundens svar, följdfrågor och vad varje svar ändrade |
 | [03 – Use cases](docs/03-use-cases.md) | Use case-diagram och nio use cases (UC-0 till UC-8) med alternativa flöden och felflöden |
-| [04 – User stories](docs/04-user-stories.md) | 18 user stories i fem epics med Givet/När/Så och MoSCoW, och sex missbruksberättelser |
-| [05 – Design](docs/05-design/README.md) | Skisser, [wireframes för nio vyer](docs/05-design/wireframes.md) och den klickbara prototypen |
+| [04 – User stories](docs/04-user-stories.md) | 19 user stories i fem epics med Givet/När/Så och MoSCoW, och sju missbruksberättelser |
+| [05 – Design](docs/05-design/README.md) | Skisser, [wireframes för nio vyer och en undervy](docs/05-design/wireframes.md) och den klickbara prototypen |
 | [06 – Teknisk plan](docs/06-teknisk-plan.md) | ER-diagram, arkitektur, API-endpoints, behörighetsmatris och mätvärden |
 | [AI-logg](docs/ai-logg.md) | Vad AI användes till och vad jag själv ändrade och tog ställning till |
 | [GitHub Project, skärmdumpar](docs/board/del-a/) | Skärmdumpar av varje vy i GitHub Project, en per inlämning |
@@ -82,7 +82,7 @@ docs/
 ├── 04-user-stories.md
 ├── 05-design/
 │   ├── README.md        skisser, wireframes och länk till prototypen
-│   ├── wireframes.md    nio vyer
+│   ├── wireframes.md    nio vyer och en undervy
 │   ├── prototyp.html    källkod för den klickbara prototypen
 │   ├── index.html       samma prototyp för GitHub Pages
 │   └── bilder/          skärmdumpar av prototypen
