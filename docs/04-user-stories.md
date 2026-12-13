@@ -12,27 +12,29 @@ User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](
 | **Won't** (nu) | Inte i första versionen | Offline-stöd (kundfråga 10) |
 
 ## Översikt
-| ID | Story | Roll | Prioritet | Use case |
-|---|---|---|---|---|
-| US-1.1 | Logga ett problem på min arbetsplats | Personal | Must | UC-1 |
-| US-1.2 | Se en hänvisning till säkerhetsrapporteringen | Personal | Must | UC-1 |
-| US-1.3 | Få en varning om problemet redan är loggat | Personal | Should | UC-1 |
-| US-1.4 | Se öppna problem på min arbetsplats | Personal | Must | UC-1, UC-3 |
-| US-1.5 | Kommentera ett problem | Personal | Must | UC-1 |
-| US-1.6 | Stänga ett problem med en kommentar | Skiftledare | Must | UC-2 |
-| US-1.7 | Logga problem i terminalen | Personal i hamn | Must | UC-1 |
-| US-1.8 | Rätta mitt eget problem samma skift | Personal, Skiftledare | Should | UC-9 |
-| US-2.1 | Lämna över mitt skift | Skiftledare | Must | UC-3 |
-| US-2.2 | Kvittera en överlämning | Skiftledare | Must | UC-4 |
-| US-2.3 | Få en påminnelse om en okvitterad överlämning | Skiftledare | Could | UC-4 |
-| US-3.1 | Se att ett problem är återkommande | Personal, Ruttansvarig | Should | UC-1, UC-5 |
-| US-3.2 | Se de fem vanligaste återkommande problemen per fartyg | Ruttansvarig | Should | UC-5 |
-| US-3.3 | Söka bland stängda problem | Personal, Skiftledare, Ruttansvarig | Should | UC-8 |
-| US-4.1 | Skicka ett meddelande till passagerarna | Skiftledare | Could | UC-6 |
-| US-4.2 | Läsa meddelanden för min avgång | Passagerare | Could | UC-7 |
-| US-4.3 | Ta bort ett meddelande | Skiftledare | Could | UC-6 |
-| US-5.1 | Logga in med min egen inloggning | Alla anställda | Must | UC-0 |
-| US-5.2 | Bara se min egen arbetsplats | Alla anställda | Must | UC-0 |
+Kolumnen **Vy** pekar på vyn i [wireframes](05-design/wireframes.md) där storyn syns. **Issue** är storyns issue i repot `del-B`, där acceptanskriterierna står som en checklista med en länk till use caset.
+
+| ID | Story | Roll | Prioritet | Use case | Vy | Issue |
+|---|---|---|---|---|---|---|
+| US-1.1 | Logga ett problem på min arbetsplats | Personal | Must | UC-1 | V3 | [#6](https://github.com/b1-loop/del-B/issues/6) |
+| US-1.2 | Se en hänvisning till säkerhetsrapporteringen | Personal | Must | UC-1 | V3 | [#7](https://github.com/b1-loop/del-B/issues/7) |
+| US-1.3 | Få en varning om problemet redan är loggat | Personal | Should | UC-1 | V3 | [#8](https://github.com/b1-loop/del-B/issues/8) |
+| US-1.4 | Se öppna problem på min arbetsplats | Personal | Must | UC-1, UC-3 | V2 | [#9](https://github.com/b1-loop/del-B/issues/9) |
+| US-1.5 | Kommentera ett problem | Personal | Must | UC-1 | V4 | [#10](https://github.com/b1-loop/del-B/issues/10) |
+| US-1.6 | Stänga ett problem med en kommentar | Skiftledare | Must | UC-2 | V4 | [#11](https://github.com/b1-loop/del-B/issues/11) |
+| US-1.7 | Logga problem i terminalen | Personal i hamn | Must | UC-1 | V2, V3 | [#12](https://github.com/b1-loop/del-B/issues/12) |
+| US-1.8 | Rätta mitt eget problem samma skift | Personal, Skiftledare | Should | UC-9 | V4, V4b | [#91](https://github.com/b1-loop/del-B/issues/91) |
+| US-2.1 | Lämna över mitt skift | Skiftledare | Must | UC-3 | V5 | [#13](https://github.com/b1-loop/del-B/issues/13) |
+| US-2.2 | Kvittera en överlämning | Skiftledare | Must | UC-4 | V5 | [#14](https://github.com/b1-loop/del-B/issues/14) |
+| US-2.3 | Få en påminnelse om en okvitterad överlämning | Skiftledare | Could | UC-4 | V2, V5 | [#15](https://github.com/b1-loop/del-B/issues/15) |
+| US-3.1 | Se att ett problem är återkommande | Personal, Ruttansvarig | Should | UC-1, UC-5 | V2, V4 | [#16](https://github.com/b1-loop/del-B/issues/16) |
+| US-3.2 | Se de fem vanligaste återkommande problemen per fartyg | Ruttansvarig | Should | UC-5 | V6 | [#17](https://github.com/b1-loop/del-B/issues/17) |
+| US-3.3 | Söka bland stängda problem | Personal, Skiftledare, Ruttansvarig | Should | UC-8 | V9 | [#18](https://github.com/b1-loop/del-B/issues/18) |
+| US-4.1 | Skicka ett meddelande till passagerarna | Skiftledare | Could | UC-6 | V7 | [#19](https://github.com/b1-loop/del-B/issues/19) |
+| US-4.2 | Läsa meddelanden för min avgång | Passagerare | Could | UC-7 | V8 | [#20](https://github.com/b1-loop/del-B/issues/20) |
+| US-4.3 | Ta bort ett meddelande | Skiftledare | Could | UC-6 | V7 | [#21](https://github.com/b1-loop/del-B/issues/21) |
+| US-5.1 | Logga in med min egen inloggning | Alla anställda | Must | UC-0 | V1 | [#22](https://github.com/b1-loop/del-B/issues/22) |
+| US-5.2 | Bara se min egen arbetsplats | Alla anställda | Must | UC-0 | V2 | [#23](https://github.com/b1-loop/del-B/issues/23) |
 
 ---
 
@@ -207,6 +209,16 @@ Som **driftchef (Robin)** vill jag **att besättningen bara ser sitt fartyg och 
 
 ## Missbruksberättelser
 Missbruksberättelserna beskriver vad systemet ska neka. Varje kontroll görs i API:t och inte bara i appen, eftersom någon kan skicka anrop direkt utan att använda appen.
+
+| ID | Missbruksberättelse | Use case | Vy | Issue |
+|---|---|---|---|---|
+| MB-1 | Personal försöker stänga ett problem | UC-2 | V4 | [#24](https://github.com/b1-loop/del-B/issues/24) |
+| MB-2 | Någon försöker radera ett problem | UC-2 | V4, V9 | [#25](https://github.com/b1-loop/del-B/issues/25) |
+| MB-3 | Läsa eller ändra problem på en annan arbetsplats | UC-1 | V2, V4 | [#26](https://github.com/b1-loop/del-B/issues/26) |
+| MB-4 | Utomstående försöker läsa interna problem via passagerarsidan | UC-7 | V8 | [#27](https://github.com/b1-loop/del-B/issues/27) |
+| MB-5 | Fel person eller fel innehåll i ett passagerarmeddelande | UC-6 | V7, V8 | [#28](https://github.com/b1-loop/del-B/issues/28) |
+| MB-6 | Gissa lösenord | UC-0 | V1 | [#29](https://github.com/b1-loop/del-B/issues/29) |
+| MB-7 | Ändra någon annans problem, eller sitt eget i efterhand | UC-9 | V4, V4b | [#93](https://github.com/b1-loop/del-B/issues/93) |
 
 ### MB-1 – Personal försöker stänga ett problem
 Som **anställd med rollen Personal** vill jag **stänga ett problem själv** fast bara skiftledaren får göra det **(KF-1)**.
