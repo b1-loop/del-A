@@ -29,7 +29,7 @@ Varje person har en egen inloggning. Efter inloggningen visas startvyn för roll
 ```
 ┌───────────────────────────┐
 │ ☰  M/S Nordvåg            │
-│    Göteborg → Kiel 18:45  │
+│ Gbg → Frederikshavn 18:45 │
 ├───────────────────────────┤
 │ Öppna problem (3)         │
 │ ┌───────────────────────┐ │
@@ -134,7 +134,8 @@ Alla öppna problem följer alltid med och kan inte väljas bort. Den mottagande
 ## V6 – Återkommande problem (Ruttansvarig)
 ```
 ┌───────────────────────────┐
-│ ☰  Mönster: Göteborg–Kiel │
+│ ☰  Mönster                │
+│    Göteborg–Frederikshavn │
 │ Period: [ 30 dagar ▾ ]    │
 │ Plats:  [ Alla      ▾ ]   │
 ├───────────────────────────┤
@@ -160,7 +161,7 @@ Alla öppna problem följer alltid med och kan inte väljas bort. Den mottagande
 ```
 ┌───────────────────────────┐
 │ ←  Meddelande             │
-│    Göteborg → Kiel 18:45  │
+│ Gbg → Frederikshavn 18:45 │
 ├───────────────────────────┤
 │ Meddelande                │
 │ ┌───────────────────────┐ │
@@ -182,7 +183,7 @@ Bara skiftledaren skickar meddelanden, och de får vara högst 200 tecken (kundf
 ```
 ┌───────────────────────────┐
 │  Din resa                 │
-│  Göteborg → Kiel 18:45    │
+│ Gbg → Frederikshavn 18:45 │
 ├───────────────────────────┤
 │ ℹ 20:15                   │
 │ Restaurangen stänger      │
