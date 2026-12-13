@@ -224,6 +224,9 @@ const views={
       el("button",{class:"btn ghost",style:"padding:4px 10px;margin-top:6px",on:{click:()=>go("arkiv",{q:p.place,from:"detalj"})}},"Se tidigare i arkivet")));
     kids.push(el("div",{class:"sec"},"Historik"),el("div",{class:"hist"},...p.hist.map(h=>el("div",{},el("span",{},h[0]),h[1]))));
     const who=me().name;
+    // Rätta (S6): den som loggade problemet får rätta det samma skift, och skiftledaren får rätta alla öppna.
+    const mine=(state.role==="personal"||state.role==="hamn")&&p.by===who&&p.days===0&&!p.carried;
+    if(p.status==="open"&&(state.role==="skiftledare"||mine))kids.push(el("button",{class:"btn ghost",on:{click:()=>go("ratta")}},"Rätta"));
     if(p.status==="open"&&state.role==="skiftledare"){
       const note=el("textarea",{id:"note",placeholder:"t.ex. Bytte låscylinder"});const err=el("p",{class:"err",hidden:""},"Skriv kort vad som gjordes innan du stänger problemet.");
       const close=st=>{if(!note.value.trim()){err.hidden=false;return}
@@ -238,6 +241,22 @@ const views={
         el("p",{class:"empty",style:"margin:0"},"Bara skiftledaren kan stänga ett problem."))}
     else if(p.status!=="open")kids.push(el("p",{class:"empty",style:"margin:0"},"Stängt och arkiverat. Inget raderas."));
     s.replaceChildren(...kids)},
+  ratta(){const p=state.problems.find(x=>x.id===state.sel);bar("Rätta problem",p.place,()=>go("detalj"));
+    const opt=(v,t,cur)=>{const o=el("option",{value:v},t);if(v===cur)o.selected=true;return o};
+    const cat=el("select",{id:"cat"},...CATS.map(c=>opt(c,c,p.cat)));
+    const place=el("input",{id:"place",value:p.place});
+    const sev=el("select",{id:"sev"},opt("lag","Låg",p.sev),opt("medel","Medel",p.sev),opt("hog","Hög",p.sev));
+    const txt=el("textarea",{id:"txt"},p.text);
+    const err=el("p",{class:"err",hidden:""},"Fyll i plats och beskrivning.");
+    $("#screen").replaceChildren(el("label",{},"Kategori",cat),el("label",{},"Plats",place),el("label",{},"Svårighetsgrad",sev),el("label",{},"Beskrivning",txt),err,
+      el("button",{class:"btn",on:{click:()=>{
+        if(!place.value.trim()||!txt.value.trim()){err.hidden=false;return}
+        // Varje fält som har ändrats skrivs upp med det som stod förut, och hamnar i historiken.
+        const ch=[];const set=(k,label,v,show=x=>x)=>{if(p[k]!==v){ch.push(label+": "+show(p[k])+" → "+show(v));p[k]=v}};
+        set("cat","kategori",cat.value);set("place","plats",place.value.trim());set("sev","svårighetsgrad",sev.value,x=>SEV[x].replace("▲ ",""));set("text","beskrivning",txt.value.trim());
+        if(!ch.length){go("detalj");return}
+        p.hist.push([now(),me().name+": rättade – "+ch.join(", ")]);go("detalj");toast("Rättat. Det som stod förut finns kvar i historiken.")}}},"Spara rättning"),
+      el("p",{class:"empty",style:"margin:0"},"Det som stod förut sparas i historiken. Inget raderas."))},
   overlamning(){const w=WP[myWp()];bar("Överlämning skift 2 → 3",w.name,()=>go("avgang"));
     const open=state.problems.filter(p=>p.wp===myWp()&&p.status==="open").sort(openFirst);
     const com=el("textarea",{id:"com",placeholder:"t.ex. Tekniker kommer 06:00"});

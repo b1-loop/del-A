@@ -96,6 +96,7 @@ Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivale
 │ Loggad av Ida kl. 19:10   │
 │ ↻ Återkommande: 3 gånger  │
 │   på 30 dagar  [Arkiv ▸]  │
+│ [ Rätta ]                 │
 ├───────────────────────────┤
 │ Historik                  │
 │ 19:10 Ida: loggade        │
@@ -108,7 +109,32 @@ Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivale
 │   ombord ]                │
 └───────────────────────────┘
 ```
-Bara skiftledaren ser knapparna för att stänga (kundfråga 1). Personalen ser i stället **[ Lägg till kommentar ]**, och ruttansvarig ser bara historiken. De tre statusarna kommer från kundfråga 5.
+Bara skiftledaren ser knapparna för att stänga (kundfråga 1). Personalen ser i stället **[ Lägg till kommentar ]**, och ruttansvarig ser bara historiken. De tre statusarna kommer från kundfråga 5. **[ Rätta ]** visas för den som loggade problemet så länge samma skift pågår, och för skiftledaren på alla öppna problem (S6).
+
+---
+
+## V4b – Rätta problem (den som loggade, Skiftledare)
+```
+┌───────────────────────────┐
+│ ←  Rätta problem          │
+│    Hytt 7312              │
+├───────────────────────────┤
+│ Kategori                  │
+│ [ Hytt              ▾ ]   │
+│ Plats                     │
+│ [ Hytt 7321            ]  │
+│ Svårighetsgrad            │
+│ [ Hög               ▾ ]   │
+│ Beskrivning               │
+│ [ Låset går inte att   ]  │
+│ [ låsa                 ]  │
+│                           │
+│   [ Spara rättning ]      │
+│ Det som stod förut sparas │
+│ i historiken.             │
+└───────────────────────────┘
+```
+Samma fält som i V3, ifyllda med det som står på problemet. Efter rättningen visar historiken i V4 vem som rättade, när, och vad som stod förut (S6). Inget raderas.
 
 ---
 
@@ -232,7 +258,7 @@ Inget raderas. Stängda problem arkiveras och går att söka fram minst ett år 
 ## Huvudflöde per roll
 | Roll | Flöde |
 |---|---|
-| Personal (Ida, fartyg) | V1 → V2 → V3 → V2 → V4 (kommentera) |
+| Personal (Ida, fartyg) | V1 → V2 → V3 → V2 → V4 (kommentera) → V4b (rätta sitt eget problem samma skift) |
 | Personal (Omar, terminal) | V1 → V2 (terminalen) → V3 → V2 |
 | Skiftledare (Anton) | V1 → V2 → V4 (stäng) → V5 → V7 |
 | Ruttansvarig (Sara) | V1 → V6 → V4 → V9 |
