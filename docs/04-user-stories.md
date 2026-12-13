@@ -1,6 +1,6 @@
 # 04 – User stories
 
-User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](02-kundfragor.md) och use casen i [03 – Use cases](03-use-cases.md). Varje story finns också som en issue i [GitHub Project](https://github.com/users/b1-loop/projects/15), som sub-issue till sin epic.
+User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](02-kundfragor.md) (KF-1 till KF-10 är svaren på mina frågor, S1 till S10 är kundens svar till andra i klassen om samma case) och use casen i [03 – Use cases](03-use-cases.md). Varje story finns också som en issue i [GitHub Project](https://github.com/users/b1-loop/projects/15), som sub-issue till sin epic.
 
 **Prioritering (MoSCoW)** enligt kundfråga 7: logga och lämna över problem är viktigast, mönster kommer i andra hand och passagerarmeddelanden sist.
 
@@ -38,11 +38,12 @@ User stories för Serviceloggen, byggda på kundens svar i [02 – Kundfrågor](
 ## Epic 1: Logga och stänga problem
 
 ### US-1.1 – Logga ett problem på min arbetsplats (Must)
-Som **servicevärd ombord (Ida)** vill jag **logga ett problem i mobilen med kategori, plats och beskrivning** så att **det inte försvinner och nästa skift vet om det**.
+Som **servicevärd ombord (Ida)** vill jag **logga ett problem i mobilen med kategori, plats, svårighetsgrad och beskrivning** så att **det inte försvinner och nästa skift vet om det**.
 
 **Acceptanskriterier**
-- Givet att jag är inloggad och arbetar på M/S Nordvåg, när jag väljer kategori "Hytt", skriver plats "Hytt 7312" och en beskrivning och sparar, så sparas problemet med status "Öppen", fartyget, den pågående avgången, tiden och mitt namn.
-- Givet att kategori, plats eller beskrivning saknas, när jag sparar, så sparas inget och jag ser vad som saknas.
+- Givet att jag är inloggad och arbetar på M/S Nordvåg, när jag väljer kategori "Hytt", skriver plats "Hytt 7312", väljer svårighetsgrad "Hög" och skriver en beskrivning och sparar, så sparas problemet med status "Öppen", svårighetsgraden, fartyget, den pågående avgången, tiden och mitt namn.
+- Givet att kategori, plats, svårighetsgrad eller beskrivning saknas, när jag sparar, så sparas inget och jag ser vad som saknas.
+- Givet att jag öppnar formuläret, när jag kommer till svårighetsgrad, så kan jag välja Låg, Medel eller Hög, och inget är förvalt **(S3)**.
 - Givet att jag använder en mobil med en skärmbredd på 360 px, när jag loggar ett problem, så kan jag göra hela flödet utan att zooma eller scrolla i sidled **(KF-2)**.
 
 ### US-1.2 – Se en hänvisning till säkerhetsrapporteringen (Must)
@@ -63,7 +64,8 @@ Som **personal** vill jag **få veta om samma problem redan är öppet** så att
 Som **personal** vill jag **se alla öppna problem på mitt fartyg eller i min terminal** så att **jag vet vad som redan är känt när en passagerare frågar**.
 
 **Acceptanskriterier**
-- Givet att jag loggar in, när startvyn visas, så ser jag alla öppna problem på min arbetsplats med återkommande problem först.
+- Givet att jag loggar in, när startvyn visas, så ser jag alla öppna problem på min arbetsplats, och varje problem visar sin svårighetsgrad.
+- Givet att det finns öppna problem med olika svårighetsgrad, när listan visas, så ligger problem med svårighetsgrad Hög överst **(S8)**. Under dem kommer återkommande problem först, och därefter de äldsta.
 - Givet att ett problem loggades på en tidigare avgång och inte är stängt, när en ny avgång börjar, så syns det fortfarande i listan och visar när det loggades.
 - Givet att ett problem har stängts, när jag tittar i listan, så syns det inte där utan i arkivet.
 

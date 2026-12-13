@@ -43,6 +43,7 @@ Nio vyer: se [wireframes.md](wireframes.md).
 | 5 | Statusarna Öppen, Åtgärdad och Kan inte åtgärdas ombord. Kommentar krävs för att stänga. |
 | 6 | "Återkommande" visas när samma kategori och plats har loggats flera gånger på 30 dagar. |
 | 8 | Meddelanden får vara högst 200 tecken. |
+| S3, S8 (svar till andra i klassen) | Fältet svårighetsgrad (Låg, Medel, Hög) i V3, utan förval. Svårighetsgraden visas i V2, V4 och V5, och problem med Hög ligger överst. Infört efter lärarens återkoppling. |
 | 9 | Ingen kategori för säkerhet. Hänvisningen visas direkt under kategorivalet. |
 
 ## Klickbar prototyp

@@ -34,23 +34,26 @@ Varje person har en egen inloggning. Efter inloggningen visas startvyn för roll
 │ Öppna problem (3)         │
 │ ┌───────────────────────┐ │
 │ │▌Hytt 7312 – hytt      │ │
+│ │ ▲ Hög                 │ │
 │ │ Öppen · 19:10 · Ida   │ │
 │ │ ↻ Återkommande        │ │
 │ └───────────────────────┘ │
 │ ┌───────────────────────┐ │
 │ │▌Butik däck 7 – butik  │ │
+│ │ Medel                 │ │
 │ │ Öppen · 28 nov · Omar │ │
 │ │ Följer med från 28 nov│ │
 │ └───────────────────────┘ │
 │ ┌───────────────────────┐ │
 │ │▌Café däck 8 – wifi    │ │
+│ │ Låg                   │ │
 │ └───────────────────────┘ │
 │                           │
 │   [ + Logga problem ]     │
 │   [ Arkiv ]               │
 └───────────────────────────┘
 ```
-Problemen hör till fartyget och följer med till nästa avgång tills de stängs. I terminalen visar rubriken "Terminal Göteborg" och terminalens problem i stället (kundfråga 3). Stängda problem visas inte här utan i arkivet.
+Varje problem visar sin svårighetsgrad. Problem med Hög ligger överst (S8), sedan kommer återkommande problem och därefter de äldsta. Problemen hör till fartyget och följer med till nästa avgång tills de stängs. I terminalen visar rubriken "Terminal Göteborg" och terminalens problem i stället (kundfråga 3). Stängda problem visas inte här utan i arkivet.
 
 ---
 
@@ -69,6 +72,8 @@ Problemen hör till fartyget och följer med till nästa avgång tills de stäng
 │ └───────────────────────┘ │
 │ Plats                     │
 │ [ Hytt 7312            ]  │
+│ Svårighetsgrad            │
+│ [ Hög               ▾ ]   │
 │ Beskrivning               │
 │ [ Låset går inte att   ]  │
 │ [ låsa                 ]  │
@@ -76,7 +81,7 @@ Problemen hör till fartyget och följer med till nästa avgång tills de stäng
 │      [   Spara   ]        │
 └───────────────────────────┘
 ```
-Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivalet (kundfråga 9). Om samma kategori och plats redan är öppen visas en dubblettvarning med knappen **[ Kommentera befintligt ]**.
+Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivalet (kundfråga 9). Svårighetsgraden är Låg, Medel eller Hög och måste väljas: inget är förvalt (S3). Om samma kategori och plats redan är öppen visas en dubblettvarning med knappen **[ Kommentera befintligt ]**.
 
 ---
 
@@ -86,7 +91,7 @@ Det finns ingen kategori för säkerhet, och hänvisningen syns vid kategorivale
 │ ←  Hytt 7312              │
 │    Hytt                   │
 ├───────────────────────────┤
-│ (Öppen)                   │
+│ (Öppen) (▲ Hög)           │
 │ Låset går inte att låsa.  │
 │ Loggad av Ida kl. 19:10   │
 │ ↻ Återkommande: 3 gånger  │
@@ -114,7 +119,7 @@ Bara skiftledaren ser knapparna för att stänga (kundfråga 1). Personalen ser 
 ├───────────────────────────┤
 │ Öppna problem som följer  │
 │ med till nästa skift (3): │
-│ • Hytt 7312 ↻             │
+│ • Hytt 7312 ↻ ▲ Hög       │
 │ • Butik däck 7            │
 │ • Café däck 8             │
 ├───────────────────────────┤
@@ -127,7 +132,7 @@ Bara skiftledaren ser knapparna för att stänga (kundfråga 1). Personalen ser 
 │ ⏳ Ej kvitterad            │
 └───────────────────────────┘
 ```
-Alla öppna problem följer alltid med och kan inte väljas bort. Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
+Alla öppna problem följer alltid med och kan inte väljas bort. Problem med svårighetsgrad Hög står överst och är utmärkta. Den mottagande skiftledaren ser samma vy med knappen **[ Kvittera ]**.
 
 ---
 
