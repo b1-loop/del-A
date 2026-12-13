@@ -68,6 +68,7 @@ erDiagram
     int createdById FK
     string location "fritext, t.ex. Hytt 7312"
     string description
+    string severity "Lag | Medel | Hog"
     string status "Oppen | Atgardad | KanInteAtgardasOmbord"
     string recurrenceKey "arbetsplats + kategori + plats"
     bool isRecurring
@@ -108,6 +109,7 @@ erDiagram
 
 **Designval**
 - **`WORKPLACE` för både fartyg och terminal:** problem i terminalen loggas på terminalen och inte på en avgång **(KF-3)**. Med en gemensam tabell kan problem, skift och användare kopplas till en arbetsplats på samma sätt, och behörigheten blir en enkel regel: man ser problemen på sin egen arbetsplats. Ett problem på ett fartyg sparar också avgången där det upptäcktes, men det hör till fartyget och följer med till nästa avgång tills det stängs.
+- **Svårighetsgrad:** varje problem har Låg, Medel eller Hög **(S3)**. Fältet är obligatoriskt och har inget förval, så att värdet alltid är ett medvetet val. I listan över öppna problem ligger Hög överst **(S8)**. Medel och Låg sorteras inte sinsemellan: under Hög gäller den tidigare ordningen, återkommande först och sedan äldst.
 - **Tre statusar:** Öppen, Åtgärdad och Kan inte åtgärdas ombord **(KF-5)**. Bara skiftledaren stänger ett problem, och kommentaren om vad som gjordes är obligatorisk **(KF-1, KF-5)**.
 - **Stängt betyder arkiverat:** inget raderas. Ett stängt problem försvinner från listan över öppna problem men finns kvar och går att söka fram i minst ett år **(KF-4)**. Därför finns ingen DELETE-endpoint för problem.
 - **Återkommande med `recurrenceKey`:** arbetsplats, kategori och plats ihop, t.ex. `nordvag:hytt:7312`. Platsen normaliseras: gemener och utan extra mellanslag. När ett nytt problem loggas och samma nyckel finns inom 30 dagar sätts `isRecurring` **(KF-6)**.
@@ -150,7 +152,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 |---|---|---|---|
 | POST | `/api/auth/login` | Logga in, returnerar JWT med roll och arbetsplats | Alla anställda |
 | GET | `/api/me/workplace` | Min arbetsplats och dess pågående avgång, om det är ett fartyg | Personal, Skiftledare |
-| GET | `/api/workplaces/{id}/issues?status=Oppen` | Öppna problem på en arbetsplats, återkommande och äldst först | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
+| GET | `/api/workplaces/{id}/issues?status=Oppen` | Öppna problem på en arbetsplats: svårighetsgrad Hög först, därefter återkommande och äldst först | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
 | POST | `/api/workplaces/{id}/issues` | Logga nytt problem. Svarar med en dubblettvarning om samma problem redan är öppet | Personal, Skiftledare (egen arbetsplats) |
 | GET | `/api/issues/{id}` | Ett problem med historik | Personal, Skiftledare (egen arbetsplats), Ruttansvarig (egen rutt) |
 | POST | `/api/issues/{id}/comments` | Lägg till en kommentar | Personal, Skiftledare (egen arbetsplats) |
@@ -166,7 +168,7 @@ Alla endpoints utom `/api/auth/login` och `/api/public/...` kräver en giltig JW
 | GET | `/api/categories` | Lista kategorier | Alla anställda |
 | POST | `/api/admin/departures` | Lägg in avgångar | Admin |
 
-**Svarskoder:** `401` utan giltig inloggning, `403` vid fel roll eller fel arbetsplats, `400` vid valideringsfel (t.ex. stängning utan kommentar eller ett meddelande över 200 tecken), `409` vid en samtidig ändring.
+**Svarskoder:** `401` utan giltig inloggning, `403` vid fel roll eller fel arbetsplats, `400` vid valideringsfel (t.ex. ett problem utan svårighetsgrad, stängning utan kommentar eller ett meddelande över 200 tecken), `409` vid en samtidig ändring.
 
 ## Behörighetsmatris
 **Ja** betyder tillåtet, **Egen** betyder bara för egen arbetsplats, eget skift eller egen rutt, och **–** betyder nekat.

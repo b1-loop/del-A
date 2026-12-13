@@ -80,16 +80,16 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
   1. Användaren väljer "Logga problem".
   2. Systemet fyller i arbetsplatsen automatiskt. På ett fartyg fylls också den pågående avgången i.
   3. Användaren väljer kategori. Systemet visar samtidigt en tydlig hänvisning: säkerhetsfrågor loggas inte här utan via säkerhetsrapporteringen **(KF-9)**.
-  4. Användaren anger plats, t.ex. "Hytt 7312", och skriver en kort beskrivning.
+  4. Användaren anger plats, t.ex. "Hytt 7312", väljer svårighetsgrad (Låg, Medel eller Hög, inget är förvalt) och skriver en kort beskrivning **(S3)**.
   5. Användaren sparar.
   6. Systemet sparar problemet med status "Öppen", tid och vem som loggade.
-  7. Problemet syns i listan över öppna problem på arbetsplatsen och följer med till nästa avgång tills det stängs.
+  7. Problemet syns i listan över öppna problem på arbetsplatsen och följer med till nästa avgång tills det stängs. Problem med svårighetsgrad Hög visas överst i listan **(S8)**.
 - **Alternativa flöden:**
   - 5a. Det finns redan ett *öppet* problem med samma kategori och plats: systemet visar det och föreslår att användaren lägger till en kommentar på det i stället. Användaren kan ändå spara ett nytt.
   - 6a. Samma kategori och plats har loggats inom de senaste 30 dagarna: problemet markeras som **återkommande** och syns för ruttansvarig **(KF-6)**.
   - 4a. Användaren lägger bara till en kommentar på ett befintligt problem i stället för att logga ett nytt.
 - **Felflöden:**
-  - 5b. Kategori, plats eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
+  - 5b. Kategori, plats, svårighetsgrad eller beskrivning saknas: systemet visar vad som saknas och sparar inte.
   - 5c. Användaren försöker logga ett problem på en annan arbetsplats än sin egen: systemet nekar.
 
 ---
@@ -99,7 +99,7 @@ Skiftledaren ärver allt som personalen kan göra. Alla use cases utom UC-7 krä
 - **Förvillkor:** Skiftledaren är inloggad. Problemet är öppet och finns på skiftledarens arbetsplats.
 - **Huvudflöde:**
   1. Skiftledaren öppnar ett problem.
-  2. Systemet visar beskrivning, status, historik och om problemet är återkommande.
+  2. Systemet visar beskrivning, svårighetsgrad, status, historik och om problemet är återkommande.
   3. Skiftledaren skriver kort vad som gjordes **(KF-5)**.
   4. Skiftledaren väljer "Åtgärdad".
   5. Systemet sparar statusen, kommentaren, tiden och vem som stängde. Problemet arkiveras och försvinner från listan över öppna problem **(KF-4)**.
